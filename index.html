@@ -626,7 +626,7 @@
     const togglePopupBtn = document.getElementById('togglePopupBtn');
 
     // ---------- Timing (milliseconds) ----------
-    const HOLD_MS = 500;          // pause facing the camera before walking off (autoplay)
+    const HOLD_MS = 0;            // no pause: the walk-off starts on the walk-in's last frame (autoplay)
     const LEAVE_HEADSTART = 1700; // the departing cat's head start before the next one walks up
 
     // ---------- Build the cats once per filter ----------
@@ -755,7 +755,7 @@
         if (item.player && item.vIn) {
           item.vIn.onended = () => {         // hold on the final, facing-the-camera frame
             item.el.classList.remove('arriving');
-            if (isPlaying) autoTimer = setTimeout(nextCat, HOLD_MS);
+            if (isPlaying) { if (HOLD_MS > 0) autoTimer = setTimeout(nextCat, HOLD_MS); else nextCat(); }
           };
           return item.player.play(item.vIn).then(() => item.vis.classList.add('show-video')).catch(() => {});
         }
