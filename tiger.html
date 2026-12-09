@@ -75,7 +75,7 @@
       </div>
       <div class="right">
         <span class="badge" id="badge"></span>
-        <button class="replay" id="replay" disabled>↻ Walk Again</button>
+        <button class="replay" id="replay">❚❚ Pause</button>
       </div>
     </div>
   </div>
@@ -104,8 +104,13 @@
     still.src = media.still || cat.imageUrl;
     still.alt = `${cat.name} (${cat.scientific})`;
 
-    let busy = false;
-    let played = false;
+    // Continuous show: walk in, turn to face the visitor, walk off, short gap, repeat.
+    // It runs only while the cat is on screen and the visitor hasn't paused it.
+    const GAP_MS = 900;        // empty stage between the walk-off and the next walk-in
+    let running = false;       // the loop is currently going
+    let paused = false;        // visitor pressed Pause
+    let visible = false;       // the cat is scrolled into view
+    let gapTimer = null;
 
     function playClip(v, onDone, fadeAtEnd) {
       v.onended = onDone;
@@ -116,44 +121,57 @@
     }
 
     function walkIn() {
-      if (!media.walkIn) return;
-      busy = true;
-      replay.disabled = true;
+      if (!shouldRun()) { running = false; return; }
       stage.classList.remove('fading');
-      playClip(vIn, () => {      // hold on the final, facing-the-camera frame
-        busy = false;
-        replay.disabled = false;
+      playClip(vIn, () => {                      // straight from facing the camera into the walk-off
+        if (vOut) walkOut(); else gapTimer = setTimeout(walkIn, 2500);
       });
     }
 
-    function walkAgain() {
-      if (busy) return;
-      busy = true;
-      replay.disabled = true;
-      if (vOut) {
-        playClip(vOut, () => {
-          stage.classList.remove('show-video');
-          player.clear();
-          setTimeout(() => { stage.classList.remove('fading'); walkIn(); }, 700);
-        }, true);
+    function walkOut() {
+      if (!shouldRun()) { running = false; return; }
+      playClip(vOut, () => {
+        stage.classList.remove('show-video');
+        player.clear();
+        gapTimer = setTimeout(() => { stage.classList.remove('fading'); walkIn(); }, GAP_MS);
+      }, true);
+    }
+
+    function shouldRun() { return visible && !paused; }
+
+    function start() {
+      if (running || !shouldRun() || !player) return;
+      running = true;
+      // pick up where it left off if a clip was paused part-way
+      const cur = player.video;
+      if (cur && cur.currentTime > 0 && !cur.ended) {
+        cur.play().then(() => player.play && requestAnimationFrame(function loop() {
+          player.draw(); if (!cur.paused && !cur.ended) requestAnimationFrame(loop);
+        })).catch(walkIn);
       } else {
         walkIn();
       }
     }
 
-    replay.addEventListener('click', walkAgain);
+    function stop() {
+      running = false;
+      clearTimeout(gapTimer);
+      if (player && player.video) player.video.pause();
+    }
+
+    replay.addEventListener('click', () => {
+      paused = !paused;
+      replay.textContent = paused ? '▶ Play' : '❚❚ Pause';
+      if (paused) stop(); else start();
+    });
 
     if (!media.walkIn) {
       replay.style.display = 'none';
     } else {
-      // Start walking when the visitor scrolls the cat into view
       const io = new IntersectionObserver(entries => {
-        if (!played && entries.some(e => e.isIntersecting)) {
-          played = true;
-          walkIn();
-          io.disconnect();
-        }
-      }, { threshold: 0.4 });
+        visible = entries.some(e => e.isIntersecting);
+        if (visible) start(); else stop();
+      }, { threshold: 0.3 });
       io.observe(stage);
     }
   </script>

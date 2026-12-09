@@ -35,7 +35,7 @@ HOW IT BEHAVES
 
 The runway plays by itself. Each cat walks up from the line, growing to its true size, turns to face the visitor, then turns and walks off to the left in one continuous motion while the next cat steps up. The fact card for the cat in front pops open each time. The pause button stops the show; Next and Previous step through by hand.
 
-Each species page shows just that cat. It walks in when the visitor scrolls to it, holds facing the camera, and has a Walk Again button.
+Each species page shows just that cat. While it is on screen it walks in, turns to face the visitor, walks off, and returns a moment later, over and over. It pauses by itself when scrolled out of view, and visitors can stop it with the Pause button.
 
 
 CHANGING FACTS LATER
