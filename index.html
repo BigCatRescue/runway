@@ -486,6 +486,28 @@
       footer { padding: 14px 16px; }
       .filter-bar { display: none; }
     }
+
+    /* ---------- Phones (portrait): cats on top, fact card below, nothing cut off ---------- */
+    @media (max-width: 700px) {
+      body { height: auto; min-height: 100vh; overflow-x: hidden; overflow-y: auto; }
+      header { padding: 14px 16px; }
+      .nav-links { display: none; }
+      .brand { font-size: 20px; }
+      .brand small { display: none; }
+      main { display: block; flex: none; overflow: visible; }
+      .runway { height: 60vw; min-height: 210px; overflow: hidden; }
+      .cat-stage-item { bottom: 6px; }
+      .active-callout { display: none; }
+      .detail-popup {
+        position: relative; top: auto; right: auto; bottom: auto;
+        width: auto; margin: 4px 12px 6px; padding: 16px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      }
+      .detail-popup.closed { display: none; }
+      .popup-body { overflow: visible; }
+      .popup-title { font-size: 26px; }
+      footer { padding: 10px 16px 16px; }
+    }
   </style>
 </head>
 <body>
@@ -495,7 +517,7 @@
       <span>Runway</span>
       <a href="https://bigcatrescue.org/species/" target="_blank" rel="noopener">Species Index</a>
     </div>
-    <div class="brand">Wild Cat Runway <small>CONSERVATION EDIT</small></div>
+    <div class="brand">Wild Cat Runway</div>
     <button class="drawer-toggle-top" id="togglePopupBtn">Hide Card</button>
   </header>
 
@@ -554,7 +576,7 @@
       </div>
 
       <div class="popup-footer">
-        <a class="bcr-link" id="popupLink" href="https://bigcatrescue.org/tiger-facts/" target="_blank" rel="noopener">
+        <a class="bcr-link" id="popupLink" href="https://bigcatrescue.org/conservation-news/tiger-facts" target="_blank" rel="noopener">
           Read Full Profile on BigCatRescue.org →
         </a>
       </div>
@@ -642,11 +664,15 @@
     // ---------- Position every cat (spotlight + receding queue) ----------
     function placeAt(item, offset) {
       let x, y = 0, scale, opacity, blur = 0, z;
+      // On narrow screens (phones held upright) shrink the whole line-up to fit and centre the front cat
+      const w = runwayEl.clientWidth || window.innerWidth;
+      const narrow = w < 700;
+      const k = narrow ? w / 680 : 1;
       if (offset === 0 && arrivalPending) offset = 1;
       if (offset === 0) {
-        x = -150; scale = 1; opacity = 1; z = 14;
+        x = narrow ? 0 : -150; scale = 1; opacity = 1; z = 14;
       } else {
-        x = -150 + 200 + (offset - 1) * 115;
+        x = narrow ? 170 + (offset - 1) * 70 : -150 + 200 + (offset - 1) * 115;
         y = offset * -8;
         scale = Math.max(0.25, 0.55 - (offset - 1) * 0.07);
         opacity = offset > 4 ? 0 : Math.max(0.2, 1 - (offset - 1) * 0.18);
@@ -654,6 +680,7 @@
         z = 14 - offset;
       }
       scale *= (item.cat.media && item.cat.size) ? item.cat.size : 1;  // true relative size for photoreal cats
+      x *= k; y *= k; scale *= k;
       item.el.style.transform = `translateX(calc(-50% + ${x}px)) translateY(${y}px) scale(${scale})`;
       item.el.style.opacity = opacity;
       item.el.style.filter = blur > 0 ? `blur(${blur}px)` : 'none';
@@ -843,6 +870,9 @@
         startFilter();
       });
     });
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(layout, 120); });
 
     window.addEventListener('keydown', e => {
       if (e.key === 'ArrowRight') nextCat();

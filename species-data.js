@@ -102,7 +102,7 @@ window.SPECIES = [
       'Exceptional swimmers capable of crossing rivers nearly 20 miles wide.',
       'Requires 50 to 60 large prey animals per year and can eat up to 90 lbs in one sitting.'
     ],
-    url: 'https://bigcatrescue.org/tiger-facts/',
+    url: 'https://bigcatrescue.org/conservation-news/tiger-facts',
     imageUrl: makeCatSVG({ baseColor: '#e57c23', patternType: 'stripes', patternColor: '#1a1512' }),
     media: {
       still:   'media/tiger-still.webp',
@@ -128,7 +128,7 @@ window.SPECIES = [
       'Today they occupy only about 6% of their historic geographic range.',
       'Adult males weigh 385–550 lbs and grow protective manes; females weigh 250–450 lbs.'
     ],
-    url: 'https://bigcatrescue.org/lion-facts/',
+    url: 'https://bigcatrescue.org/conservation-news/lion-facts',
     imageUrl: makeCatSVG({ baseColor: '#d8a657', patternType: 'solid', hasMane: true, earTint: '#a67b38' }),
     media: {
       still:   'media/lion-still.webp',
@@ -154,7 +154,7 @@ window.SPECIES = [
       'Built for agility: leaps 20 ft horizontally, 10 ft vertically, and runs nearly 40 mph.',
       'Melanistic leopards ("black panthers") still have rosettes visible in certain light.'
     ],
-    url: 'https://bigcatrescue.org/leopard-facts/',
+    url: 'https://bigcatrescue.org/conservation-news/leopard-facts',
     imageUrl: makeCatSVG({ baseColor: '#d9a44e', patternType: 'rosettes', patternColor: '#231b12' }),
     media: {
       still:   'media/leopard-still.webp',
@@ -180,7 +180,7 @@ window.SPECIES = [
       'Massive fur-covered paws act as natural snowshoes, and a 3+ ft tail acts as a warm muffler.',
       'Capable of bringing down mountain sheep and ibex three times its own body weight.'
     ],
-    url: 'https://bigcatrescue.org/snow-leopard-facts/',
+    url: 'https://bigcatrescue.org/conservation-news/snow-leopard-facts',
     imageUrl: makeCatSVG({ baseColor: '#cfd5da', patternType: 'rosettes', patternColor: '#4e555c', tailStyle: 'fluffy', earTint: '#7e868d' }),
     media: {
       still:   'media/snow-leopard-still.webp',
@@ -205,7 +205,7 @@ window.SPECIES = [
       'Rotating rear ankles and a long tail allow it to climb down trees headfirst.',
       'Rarely observed in the wild; threatened by rapid habitat loss and poaching.'
     ],
-    url: 'https://bigcatrescue.org/clouded-leopard-facts/',
+    url: 'https://bigcatrescue.org/conservation-news/clouded-leopard-facts',
     imageUrl: makeCatSVG({ baseColor: '#b99f76', patternType: 'clouds', patternColor: '#6f5a3e', tailStyle: 'fluffy', earTint: '#594832' })
   },
   {
@@ -225,7 +225,7 @@ window.SPECIES = [
       'Long hind limbs allow vertical leaps of up to 18 feet.',
       'Kittens are born with camouflage spots that fade by six months of age.'
     ],
-    url: 'https://bigcatrescue.org/cougar-facts/',
+    url: 'https://bigcatrescue.org/conservation-news/cougar-facts',
     imageUrl: makeCatSVG({ baseColor: '#b6895b', patternType: 'solid', earTint: '#5e4328' })
   },
   {
@@ -246,7 +246,7 @@ window.SPECIES = [
       'Diet spans 85+ species including capybaras, peccaries, fish, and caiman.',
       'Famous for delivering a fatal skull-piercing bite rather than a neck bite.'
     ],
-    url: 'https://bigcatrescue.org/jaguar-facts/',
+    url: 'https://bigcatrescue.org/conservation-news/jaguar-facts',
     imageUrl: makeCatSVG({ baseColor: '#d99838', patternType: 'jaguar-rosettes', patternColor: '#1c150e' }),
     media: {
       still:   'media/jaguar-still.webp',
