@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild Cat Runway — The Great Cats</title>
+  <meta name="claude:search" content="An interactive runway of the five great cats where photorealistic tigers, lions and other big cats walk forward, turn to face the viewer, and walk off as you click through. A fact card beside each cat shows conservation status, range, weight, lifespan and voice. White editorial fashion-show style lineup with filters by region and threat level." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #141414;
+      --muted: #6e6e73;
+      --border: #e5e5e7;
+      --pill-bg: #f6f6f7;
+      --accent: #141414;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Top Bar */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 36px;
+      z-index: 30;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .nav-links span {
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid var(--ink);
+      cursor: pointer;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand small {
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      font-weight: 500;
+      margin-left: 6px;
+      color: var(--muted);
+    }
+
+    .drawer-toggle-top {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    /* Main Stage */
+    main {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Editorial Copy Left */
+    .editorial {
+      position: absolute;
+      top: 24px;
+      left: 36px;
+      max-width: 280px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .editorial .kicker {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .editorial h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 46px;
+      line-height: 0.96;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .editorial p {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* Bottom-left Active Callout */
+    .active-callout {
+      position: absolute;
+      bottom: 28px;
+      left: 36px;
+      z-index: 20;
+    }
+
+    .active-callout .num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .active-callout .title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .active-callout .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 14px;
+    }
+
+    .cta-btn {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .cta-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    /* Perspective Runway */
+    .runway {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cat-stage-item {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform-origin: bottom center;
+      transition:
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.65s ease,
+        filter 0.65s ease;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cat-stage-item.leaving { z-index: 16 !important; }
+    /* Feather the left edge so a cat walking off dissolves instead of hitting a hard frame edge */
+    .cat-stage-item.leaving .cat-visual {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 32%);
+              mask-image: linear-gradient(to right, transparent 0%, #000 32%);
+    }
+
+    .cat-visual {
+      width: 640px;
+      height: 357px;
+      position: relative;
+    }
+
+    .cat-visual img,
+    .cat-visual canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      transition: opacity 0.25s ease;
+    }
+
+    .cat-visual canvas { opacity: 0; }
+    .cat-visual.show-video canvas { opacity: 1; }
+    .cat-visual.show-video img { opacity: 0; transition-delay: 0.05s; }
+    /* the cat walking up from the line glides and grows while its walk-in plays */
+    .cat-stage-item.arriving {
+      transition:
+        transform 3.4s cubic-bezier(0.25, 0.6, 0.3, 1),
+        opacity 1s ease,
+        filter 1s ease;
+    }
+    @keyframes cardPop {
+      0%   { transform: translateX(24px) scale(0.96); opacity: 0; }
+      60%  { transform: translateX(-3px) scale(1.01); opacity: 1; }
+      100% { transform: translateX(0) scale(1); opacity: 1; }
+    }
+    .detail-popup.pop { animation: cardPop 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .cat-visual.svg-cat {
+      width: 420px;
+      height: 340px;
+    }
+
+    .cat-shadow {
+      width: 220px;
+      height: 18px;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0) 72%);
+      margin-top: -8px;
+    }
+
+    /* Pop-Up Detail Card / Drawer (Right Side) */
+    .detail-popup {
+      position: absolute;
+      top: 16px;
+      right: 36px;
+      bottom: 20px;
+      width: 350px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.1);
+      padding: 24px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(0);
+      opacity: 1;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .detail-popup.closed {
+      transform: translateX(30px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .popup-kicker {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .popup-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.05;
+    }
+
+    .popup-sci {
+      font-size: 12px;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 4px;
+    }
+
+    .popup-body {
+      overflow-y: auto;
+      padding-right: 4px;
+      flex: 1;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .status-endangered { background: #fde8e8; color: #b91c1c; }
+    .status-vulnerable { background: #fef3c7; color: #b45309; }
+    .status-near-threatened { background: #e0f2fe; color: #0369a1; }
+    .status-least-concern { background: #dcfce7; color: #15803d; }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .fact-box {
+      background: var(--pill-bg);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .fact-label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .fact-value {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .popup-desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #2c2c2e;
+      margin-bottom: 14px;
+    }
+
+    .popup-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #3a3a3c;
+    }
+
+    .popup-bullets li::before {
+      content: "•";
+      margin-right: 8px;
+      font-weight: bold;
+    }
+
+    .popup-footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .bcr-link {
+      display: block;
+      text-align: center;
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Footer Controls */
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 36px 24px;
+      z-index: 30;
+    }
+
+    .counter {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      min-width: 70px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 999px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+    }
+
+    .filter-pill {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .playback-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s ease;
+    }
+
+    .circle-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .circle-btn.playing { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    @media (max-width: 960px) {
+      .editorial { display: none; }
+      .detail-popup { width: 300px; right: 16px; }
+      footer { padding: 14px 16px; }
+      .filter-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-links">
+      <span>Runway</span>
+      <a href="https://bigcatrescue.org/species/" target="_blank" rel="noopener">Species Index</a>
+    </div>
+    <div class="brand">Wild Cat Runway <small>CONSERVATION EDIT</small></div>
+    <button class="drawer-toggle-top" id="togglePopupBtn">Hide Card</button>
+  </header>
+
+  <main>
+    <div class="editorial">
+      <div class="kicker">Genus Panthera</div>
+      <h1>The Great Cats</h1>
+      <p>The five great cats. Click next, press play, or tap any cat to bring it forward and explore its profile.</p>
+    </div>
+
+    <div class="runway" id="runway"></div>
+
+    <div class="active-callout">
+      <div class="num" id="calloutNum">01</div>
+      <div class="title" id="calloutTitle">Tiger</div>
+      <div class="subtitle" id="calloutSub">Panthera tigris</div>
+      <button class="cta-btn" id="openCardBtn">See Species Facts</button>
+    </div>
+
+    <aside class="detail-popup" id="detailPopup">
+      <div>
+        <div class="popup-header">
+          <div>
+            <div class="popup-kicker" id="popupKicker">Species 01 · Asia</div>
+            <h2 class="popup-title" id="popupTitle">Tiger</h2>
+            <div class="popup-sci" id="popupSci">Panthera tigris</div>
+          </div>
+          <button class="close-btn" id="closePopupBtn" title="Close">×</button>
+        </div>
+      </div>
+
+      <div class="popup-body">
+        <span class="status-badge" id="popupStatus">Endangered</span>
+
+        <div class="fact-grid">
+          <div class="fact-box">
+            <div class="fact-label">Habitat / Range</div>
+            <div class="fact-value" id="popupRange">Asia</div>
+          </div>
+          <div class="fact-box">
+            <div class="fact-label">Wild Lifespan</div>
+            <div class="fact-value" id="popupLifespan">~15 Years</div>
+          </div>
+          <div class="fact-box">
+            <div class="fact-label">Typical Weight</div>
+            <div class="fact-value" id="popupWeight">220–660 lbs</div>
+          </div>
+          <div class="fact-box">
+            <div class="fact-label">Voice</div>
+            <div class="fact-value" id="popupVoice">Roars & Chuffs</div>
+          </div>
+        </div>
+
+        <p class="popup-desc" id="popupDesc"></p>
+        <ul class="popup-bullets" id="popupBullets"></ul>
+      </div>
+
+      <div class="popup-footer">
+        <a class="bcr-link" id="popupLink" href="https://bigcatrescue.org/tiger-facts/" target="_blank" rel="noopener">
+          Read Full Profile on BigCatRescue.org →
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="counter" id="counter">01 / 05</div>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-pill active" data-filter="all">All Great Cats</button>
+      <button class="filter-pill" data-filter="threatened">Endangered / Vulnerable</button>
+      <button class="filter-pill" data-filter="asia">Asia</button>
+      <button class="filter-pill" data-filter="africa">Africa</button>
+      <button class="filter-pill" data-filter="americas">Americas</button>
+    </div>
+
+    <div class="playback-controls">
+      <button class="circle-btn" id="prevBtn" title="Previous (Left Arrow)">‹</button>
+      <button class="circle-btn playing" id="playBtn" title="Pause / play the runway">❚❚</button>
+      <button class="circle-btn" id="nextBtn" title="Next (Right Arrow)">›</button>
+    </div>
+  </footer>
+
+  <script src="species-data.js"></script>
+  <script src="alpha-player.js"></script>
+  <script>
+    // The runway shows the five great cats (genus Panthera) from the shared species file.
+    const RUNWAY_ORDER = ['tiger', 'lion', 'jaguar', 'leopard', 'snow-leopard'];
+    const SPECIES = RUNWAY_ORDER
+      .map(id => window.SPECIES.find(c => c.id === id))
+      .filter(Boolean);
+
+    let filteredSpecies = [...SPECIES];
+    let currentIndex = 0;
+    let isPlaying = true;   // the show runs on its own; the pause button stops it
+    let autoTimer = null;
+    let walkInTimer = null;
+    let popupOpen = true;
+    let items = [];       // one entry per cat in the current filter
+    let leaving = null;   // the cat currently walking off
+    let arrivalPending = false;  // next cat waits in line until the stage is clear
+    let arrivalTimer = null;
+
+    const runwayEl = document.getElementById('runway');
+    const detailPopup = document.getElementById('detailPopup');
+    const togglePopupBtn = document.getElementById('togglePopupBtn');
+
+    // ---------- Timing (milliseconds) ----------
+    const HOLD_MS = 500;          // pause facing the camera before walking off (autoplay)
+    const LEAVE_HEADSTART = 1700; // the departing cat's head start before the next one walks up
+
+    // ---------- Build the cats once per filter ----------
+    function buildRunway() {
+      runwayEl.innerHTML = '';
+      items = filteredSpecies.map((cat, idx) => {
+        const el = document.createElement('div');
+        el.className = 'cat-stage-item';
+        const vis = document.createElement('div');
+        vis.className = 'cat-visual' + (cat.media ? '' : ' svg-cat');
+        const img = document.createElement('img');
+        img.src = cat.media ? cat.media.still : cat.imageUrl;
+        img.alt = cat.name;
+        vis.appendChild(img);
+
+        let player = null, vIn = null, vOut = null;
+        if (cat.media && cat.media.walkIn) {
+          const canvas = document.createElement('canvas');
+          vis.appendChild(canvas);
+          player = new AlphaPlayer(canvas);
+          vIn = AlphaPlayer.makeVideo(cat.media.walkIn);
+          if (cat.media.walkOut) vOut = AlphaPlayer.makeVideo(cat.media.walkOut);
+        }
+        el.appendChild(vis);
+
+        el.addEventListener('click', () => {
+          if (idx === currentIndex) setPopupOpen(true, true);
+          else goTo(idx);
+        });
+        runwayEl.appendChild(el);
+        return { el, vis, img, player, vIn, vOut, cat, idx };
+      });
+    }
+
+    // ---------- Position every cat (spotlight + receding queue) ----------
+    function placeAt(item, offset) {
+      let x, y = 0, scale, opacity, blur = 0, z;
+      if (offset === 0 && arrivalPending) offset = 1;
+      if (offset === 0) {
+        x = -150; scale = 1; opacity = 1; z = 14;
+      } else {
+        x = -150 + 200 + (offset - 1) * 115;
+        y = offset * -8;
+        scale = Math.max(0.25, 0.55 - (offset - 1) * 0.07);
+        opacity = offset > 4 ? 0 : Math.max(0.2, 1 - (offset - 1) * 0.18);
+        blur = offset >= 2 ? (offset - 1) * 0.8 : 0;
+        z = 14 - offset;
+      }
+      scale *= (item.cat.media && item.cat.size) ? item.cat.size : 1;  // true relative size for photoreal cats
+      item.el.style.transform = `translateX(calc(-50% + ${x}px)) translateY(${y}px) scale(${scale})`;
+      item.el.style.opacity = opacity;
+      item.el.style.filter = blur > 0 ? `blur(${blur}px)` : 'none';
+      item.el.style.zIndex = z;
+    }
+
+    function layout() {
+      const total = items.length;
+      items.forEach((item, idx) => {
+        if (leaving && leaving.item === item) return;
+        placeAt(item, (idx - currentIndex + total) % total);
+      });
+    }
+
+    function resetToStill(item) {
+      if (!item.player) return;
+      item.player.stop();
+      item.vis.classList.remove('show-video');
+      item.player.clear();
+      if (item.vIn) { item.vIn.onended = null; try { item.vIn.currentTime = 0; } catch (e) {} }
+      if (item.vOut) { item.vOut.onended = null; item.vOut.ontimeupdate = null; }
+    }
+
+    // ---------- Walk-off of the cat that just lost the spotlight ----------
+    function finishLeaving() {
+      if (!leaving) return;
+      const { item, timer } = leaving;
+      clearTimeout(timer);
+      leaving = null;
+      item.el.classList.remove('leaving');
+      resetToStill(item);
+      // Snap it invisibly to its new spot at the back of the line, then let it fade in there
+      item.el.style.transition = 'none';
+      const total = items.length;
+      placeAt(item, (item.idx - currentIndex + total) % total);
+      item.el.style.opacity = 0;
+      void item.el.offsetWidth;
+      item.el.style.transition = '';
+      layout();
+    }
+
+    function startLeaving(item) {
+      finishLeaving();
+      item.el.classList.remove('arriving');
+      item.el.classList.add('leaving');
+      if (item.player && item.vOut) {
+        const v = item.vOut;
+        v.onended = () => finishLeaving();
+        v.ontimeupdate = () => {
+          if (v.duration && v.duration - v.currentTime < 0.6) item.el.style.opacity = 0;
+        };
+        if (item.vIn) item.vIn.onended = null;
+        item.player.play(v).then(() => item.vis.classList.add('show-video')).catch(() => finishLeaving());
+        leaving = { item, timer: setTimeout(finishLeaving, 12000) };
+        return true;   // a real walk-off is playing
+      }
+      // No walk-off clip: slide off to the left and fade
+      item.el.style.transform = 'translateX(calc(-50% - 700px)) translateY(20px) scale(1.1)';
+      item.el.style.opacity = 0;
+      leaving = { item, timer: setTimeout(finishLeaving, 800) };
+      return false;
+    }
+
+    // ---------- The next cat walks up from the line, growing to full size ----------
+    function arrive(item, fromLine) {
+      clearTimeout(autoTimer);
+      arrivalPending = false;
+      updateDetails();
+      setPopupOpen(true, true);
+      if (fromLine) item.el.classList.add('arriving');
+      const startWalk = () => {
+        if (item.player && item.vIn) {
+          item.vIn.onended = () => {         // hold on the final, facing-the-camera frame
+            item.el.classList.remove('arriving');
+            if (isPlaying) autoTimer = setTimeout(nextCat, HOLD_MS);
+          };
+          return item.player.play(item.vIn).then(() => item.vis.classList.add('show-video')).catch(() => {});
+        }
+        if (isPlaying) autoTimer = setTimeout(nextCat, 4000);
+        return Promise.resolve();
+      };
+      // start the walk-in first, so the cat is already walking as it glides forward
+      startWalk().then(() => { layout(); setTimeout(() => item.el.classList.remove('arriving'), 3500); });
+      if (!item.player) layout();
+    }
+
+    function goTo(newIndex) {
+      if (newIndex === currentIndex || !items.length) return;
+      const old = items[currentIndex];
+      currentIndex = newIndex;
+      clearTimeout(arrivalTimer);
+      clearTimeout(autoTimer);
+      items.forEach(it => { if (it !== old && it !== items[currentIndex]) resetToStill(it); });
+      const walking = startLeaving(old);
+      resetToStill(items[currentIndex]);
+      // The next cat waits at the front of the line while the departing cat gets a head start
+      arrivalPending = true;
+      layout();
+      arrivalTimer = setTimeout(() => arrive(items[currentIndex], true), walking ? LEAVE_HEADSTART : 300);
+    }
+
+    function nextCat() { goTo((currentIndex + 1) % items.length); }
+    function prevCat() { goTo((currentIndex - 1 + items.length) % items.length); }
+
+    // ---------- Text panels ----------
+    function updateDetails() {
+      const cat = filteredSpecies[currentIndex];
+      const numStr = String(currentIndex + 1).padStart(2, '0');
+      const totalStr = String(filteredSpecies.length).padStart(2, '0');
+
+      document.getElementById('calloutNum').textContent = numStr;
+      document.getElementById('calloutTitle').textContent = cat.name;
+      document.getElementById('calloutSub').textContent = cat.scientific;
+      document.getElementById('counter').textContent = `${numStr} / ${totalStr}`;
+
+      document.getElementById('popupKicker').textContent = `Species ${numStr} · ${cat.region}`;
+      document.getElementById('popupTitle').textContent = cat.name;
+      document.getElementById('popupSci').textContent = cat.scientific;
+
+      const statusEl = document.getElementById('popupStatus');
+      statusEl.textContent = `IUCN: ${cat.status}`;
+      statusEl.className = `status-badge ${cat.statusClass}`;
+
+      document.getElementById('popupRange').textContent = cat.region;
+      document.getElementById('popupLifespan').textContent = cat.lifespan;
+      document.getElementById('popupWeight').textContent = cat.weight;
+      document.getElementById('popupVoice').textContent = cat.voice;
+      document.getElementById('popupDesc').textContent = cat.description;
+      document.getElementById('popupLink').href = cat.url;
+
+      const bulletsEl = document.getElementById('popupBullets');
+      bulletsEl.innerHTML = cat.bullets.map(b => `<li>${b}</li>`).join('');
+    }
+
+    function setPopupOpen(open, pop) {
+      popupOpen = open;
+      detailPopup.classList.toggle('closed', !open);
+      togglePopupBtn.textContent = open ? 'Hide Card' : 'Show Card';
+      if (open && pop) {
+        detailPopup.classList.remove('pop');
+        void detailPopup.offsetWidth;
+        detailPopup.classList.add('pop');
+      }
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      const playBtn = document.getElementById('playBtn');
+      playBtn.classList.toggle('playing', isPlaying);
+      playBtn.textContent = isPlaying ? '❚❚' : '▶';
+      clearTimeout(autoTimer);
+      if (isPlaying) {
+        const v = items[currentIndex].vIn;
+        // If the current cat has finished its walk-in (or has none), move on shortly;
+        // otherwise its walk-in's end will advance the show.
+        if (!v || v.ended || v.paused) autoTimer = setTimeout(nextCat, HOLD_MS);
+      }
+    }
+
+    function startFilter() {
+      clearTimeout(arrivalTimer);
+      arrivalPending = false;
+      finishLeaving();
+      clearTimeout(walkInTimer);
+      clearTimeout(autoTimer);
+      currentIndex = 0;
+      buildRunway();
+      layout();
+      setTimeout(() => arrive(items[0], false), 500);
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', nextCat);
+    document.getElementById('prevBtn').addEventListener('click', prevCat);
+    document.getElementById('playBtn').addEventListener('click', togglePlay);
+    document.getElementById('closePopupBtn').addEventListener('click', () => setPopupOpen(false));
+    document.getElementById('openCardBtn').addEventListener('click', () => setPopupOpen(true));
+    togglePopupBtn.addEventListener('click', () => setPopupOpen(!popupOpen));
+
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        filteredSpecies = filter === 'all'
+          ? [...SPECIES]
+          : SPECIES.filter(c => c.tags.includes(filter));
+        startFilter();
+      });
+    });
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') nextCat();
+      if (e.key === 'ArrowLeft') prevCat();
+      if (e.key === 'Escape') setPopupOpen(false);
+    });
+
+    startFilter();
+  </script>
+</body>
+</html>

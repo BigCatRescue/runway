@@ -1,0 +1,258 @@
+// Shared species data for the Wild Cat Runway and the standalone species pages.
+// Edit facts or media paths here once and both versions update.
+// `size` = how big the cat appears on the runway relative to the tiger (1). The AI clips are all
+// framed the same, so this restores true relative size (roughly the cube root of the weight ratio).
+// Stylized SVG generator so the demo works immediately offline.
+// Replace `imageUrl` with transparent PNG cutouts of each real cat for a photorealistic runway.
+function makeCatSVG({ baseColor, patternType, patternColor, hasMane = false, tailStyle = 'long', earTint = '#222' }) {
+  const patternId = 'pat_' + Math.random().toString(36).slice(2, 8);
+  let patternMarkup = '';
+
+  if (patternType === 'stripes') {
+    patternMarkup = `
+      <pattern id="${patternId}" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+        <path d="M4,0 Q8,12 3,24 M14,0 Q18,12 13,24" stroke="${patternColor}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      </pattern>`;
+  } else if (patternType === 'rosettes') {
+    patternMarkup = `
+      <pattern id="${patternId}" width="26" height="26" patternUnits="userSpaceOnUse">
+        <circle cx="8" cy="8" r="5" fill="none" stroke="${patternColor}" stroke-width="2.3" stroke-dasharray="6 2"/>
+        <circle cx="20" cy="19" r="4.5" fill="none" stroke="${patternColor}" stroke-width="2.2" stroke-dasharray="5 2"/>
+      </pattern>`;
+  } else if (patternType === 'jaguar-rosettes') {
+    patternMarkup = `
+      <pattern id="${patternId}" width="28" height="28" patternUnits="userSpaceOnUse">
+        <circle cx="10" cy="10" r="6" fill="none" stroke="${patternColor}" stroke-width="2.5" stroke-dasharray="8 2"/>
+        <circle cx="10" cy="10" r="1.6" fill="${patternColor}"/>
+        <circle cx="22" cy="22" r="5" fill="none" stroke="${patternColor}" stroke-width="2.2" stroke-dasharray="6 2"/>
+        <circle cx="22" cy="22" r="1.4" fill="${patternColor}"/>
+      </pattern>`;
+  } else if (patternType === 'clouds') {
+    patternMarkup = `
+      <pattern id="${patternId}" width="38" height="32" patternUnits="userSpaceOnUse">
+        <path d="M5,14 C5,6 22,5 24,14 C25,21 10,23 5,14 Z" fill="${patternColor}" fill-opacity="0.48" stroke="#2d261e" stroke-width="2"/>
+      </pattern>`;
+  } else {
+    patternMarkup = `<pattern id="${patternId}" width="10" height="10" patternUnits="userSpaceOnUse"></pattern>`;
+  }
+
+  const tailPath = tailStyle === 'fluffy'
+    ? `M190,155 C235,155 268,185 288,162 C298,150 282,135 270,148`
+    : `M190,152 C230,155 258,182 282,170 C292,164 288,150 278,152`;
+
+  const tailWidth = tailStyle === 'fluffy' ? 18 : 11;
+
+  const maneMarkup = hasMane
+    ? `<path d="M62,72 C36,80 34,132 58,152 C74,165 102,162 114,140 C122,115 110,75 84,68 Z" fill="#4a2e16"/>`
+    : '';
+
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260">
+      <defs>${patternMarkup}</defs>
+      <!-- Tail -->
+      <path d="${tailPath}" fill="none" stroke="${baseColor}" stroke-width="${tailWidth}" stroke-linecap="round"/>
+      <path d="${tailPath}" fill="none" stroke="url(#${patternId})" stroke-width="${tailWidth}" stroke-linecap="round" opacity="0.85"/>
+      ${hasMane ? `<circle cx="282" cy="154" r="7" fill="#2b1b0e"/>` : ''}
+
+      <!-- Back Legs -->
+      <path d="M168,170 L182,240 L198,240 L188,168 Z" fill="${baseColor}" filter="brightness(0.88)"/>
+      <path d="M98,170 L108,240 L124,240 L116,170 Z" fill="${baseColor}" filter="brightness(0.88)"/>
+
+      <!-- Torso & Front Legs -->
+      <path d="M74,118 C92,108 168,112 194,132 C208,144 205,175 192,195 L206,242 L187,242 L166,184 C144,186 116,186 98,182 L88,242 L68,242 L74,170 C62,155 62,130 74,118 Z" fill="${baseColor}"/>
+      <path d="M74,118 C92,108 168,112 194,132 C208,144 205,175 192,195 L206,242 L187,242 L166,184 C144,186 116,186 98,182 L88,242 L68,242 L74,170 C62,155 62,130 74,118 Z" fill="url(#${patternId})"/>
+
+      ${maneMarkup}
+
+      <!-- Head & Ears -->
+      <path d="M58,76 L52,58 L69,68 Z" fill="${earTint}"/>
+      <path d="M84,72 L92,55 L96,74 Z" fill="${earTint}"/>
+      <ellipse cx="70" cy="94" rx="28" ry="23" fill="${baseColor}"/>
+      <ellipse cx="70" cy="94" rx="28" ry="23" fill="url(#${patternId})" opacity="0.65"/>
+      <!-- Muzzle & Eye -->
+      <ellipse cx="47" cy="100" rx="11" ry="8" fill="#f5ede2"/>
+      <polygon points="37,96 44,96 40,101" fill="#2b1e1a"/>
+      <circle cx="61" cy="88" r="2.7" fill="#141414"/>
+      <circle cx="62" cy="87" r="0.9" fill="#ffffff"/>
+    </svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+// Photoreal cats: each species with a `media` entry uses
+//   still   = side-profile photo shown while waiting in line
+//   walkIn  = clip played when the cat takes the spotlight (walks, then turns to face you)
+//   walkOut = clip played when Next is pressed (turns and walks off to the left)
+// Species without `media` fall back to the cartoon placeholder until their videos are made.
+window.SPECIES = [
+  {
+    id: 'tiger',
+    size: 1,
+    name: 'Tiger',
+    scientific: 'Panthera tigris',
+    region: 'Asia',
+    status: 'Endangered',
+    statusClass: 'status-endangered',
+    lifespan: '~15 yrs wild (26 captive)',
+    weight: '220 – 660 lbs',
+    voice: 'Roars & Chuffs',
+    tags: ['panthera', 'threatened', 'asia'],
+    description: 'The largest of all wild cats, tigers are solitary ambush predators known for immense strength and symmetrical facial markings.',
+    bullets: [
+      'Wild population estimated between 3,726 and 5,578 individuals (best estimate ~3,140 mature).',
+      'Exceptional swimmers capable of crossing rivers nearly 20 miles wide.',
+      'Requires 50 to 60 large prey animals per year and can eat up to 90 lbs in one sitting.'
+    ],
+    url: 'https://bigcatrescue.org/tiger-facts/',
+    imageUrl: makeCatSVG({ baseColor: '#e57c23', patternType: 'stripes', patternColor: '#1a1512' }),
+    media: {
+      still:   'media/tiger-still.webp',
+      walkIn:  'media/tiger-walk-in.mp4',
+      walkOut: 'media/tiger-walk-out.mp4'
+    }
+  },
+  {
+    id: 'lion',
+    size: 1.02,
+    name: 'Lion',
+    scientific: 'Panthera leo',
+    region: 'Africa & India',
+    status: 'Vulnerable',
+    statusClass: 'status-vulnerable',
+    lifespan: '12–16 yrs wild (20 captive)',
+    weight: '250 – 550 lbs',
+    voice: 'Social Roar',
+    tags: ['panthera', 'threatened', 'africa', 'asia'],
+    description: 'The only truly social member of the cat family, living in prides across open woodlands, scrub, grasslands, and arid deserts.',
+    bullets: [
+      'Roughly 22,000–25,000 remain in Africa, plus ~670 Asiatic lions in Gujarat, India.',
+      'Today they occupy only about 6% of their historic geographic range.',
+      'Adult males weigh 385–550 lbs and grow protective manes; females weigh 250–450 lbs.'
+    ],
+    url: 'https://bigcatrescue.org/lion-facts/',
+    imageUrl: makeCatSVG({ baseColor: '#d8a657', patternType: 'solid', hasMane: true, earTint: '#a67b38' }),
+    media: {
+      still:   'media/lion-still.webp',
+      walkIn:  'media/lion-walk-in.mp4',
+      walkOut: 'media/lion-walk-out.mp4'
+    }
+  },
+  {
+    id: 'leopard',
+    size: 0.62,
+    name: 'Leopard',
+    scientific: 'Panthera pardus',
+    region: 'Africa & Asia',
+    status: 'Vulnerable',
+    statusClass: 'status-vulnerable',
+    lifespan: '12–17 yrs wild',
+    weight: '60 – 150 lbs',
+    voice: 'Rasping Saw Cough',
+    tags: ['panthera', 'threatened', 'africa', 'asia'],
+    description: 'The smallest of the "great cats," characterized by a powerful torso, long balancing tail, and rosette-patterned coat.',
+    bullets: [
+      '8 recognized subspecies thriving from deserts to rainforests.',
+      'Built for agility: leaps 20 ft horizontally, 10 ft vertically, and runs nearly 40 mph.',
+      'Melanistic leopards ("black panthers") still have rosettes visible in certain light.'
+    ],
+    url: 'https://bigcatrescue.org/leopard-facts/',
+    imageUrl: makeCatSVG({ baseColor: '#d9a44e', patternType: 'rosettes', patternColor: '#231b12' }),
+    media: {
+      still:   'media/leopard-still.webp',
+      walkIn:  'media/leopard-walk-in.mp4',
+      walkOut: 'media/leopard-walk-out.mp4'
+    }
+  },
+  {
+    id: 'snow-leopard',
+    size: 0.6,
+    name: 'Snow Leopard',
+    scientific: 'Panthera uncia',
+    region: 'Central Asia Mountains',
+    status: 'Vulnerable',
+    statusClass: 'status-vulnerable',
+    lifespan: 'Up to 15 yrs wild',
+    weight: '60 – 120 lbs',
+    voice: 'Cannot Roar (Chuffs)',
+    tags: ['panthera', 'threatened', 'asia'],
+    description: 'Known as the "Ghost of the Mountains," this alpine predator patrols cliffs and ridges across 12 countries in Central Asia.',
+    bullets: [
+      'Estimated 2,710 to 3,386 mature individuals remain in the wild.',
+      'Massive fur-covered paws act as natural snowshoes, and a 3+ ft tail acts as a warm muffler.',
+      'Capable of bringing down mountain sheep and ibex three times its own body weight.'
+    ],
+    url: 'https://bigcatrescue.org/snow-leopard-facts/',
+    imageUrl: makeCatSVG({ baseColor: '#cfd5da', patternType: 'rosettes', patternColor: '#4e555c', tailStyle: 'fluffy', earTint: '#7e868d' }),
+    media: {
+      still:   'media/snow-leopard-still.webp',
+      walkIn:  'media/snow-leopard-walk-in.mp4',
+      walkOut: 'media/snow-leopard-walk-out.mp4'
+    }
+  },
+  {
+    id: 'clouded-leopard',
+    name: 'Clouded Leopard',
+    scientific: 'Neofelis nebulosa',
+    region: 'South & SE Asia',
+    status: 'Vulnerable',
+    statusClass: 'status-vulnerable',
+    lifespan: '~11 yrs wild (17 captive)',
+    weight: '25 – 50 lbs',
+    voice: 'Cannot Roar or Purr',
+    tags: ['threatened', 'asia'],
+    description: 'Elusive canopy dwellers patterned with cloud-shaped blotches, gliding quietly through dense Asian forests.',
+    bullets: [
+      'Possesses the longest canine teeth relative to body size of any living cat.',
+      'Rotating rear ankles and a long tail allow it to climb down trees headfirst.',
+      'Rarely observed in the wild; threatened by rapid habitat loss and poaching.'
+    ],
+    url: 'https://bigcatrescue.org/clouded-leopard-facts/',
+    imageUrl: makeCatSVG({ baseColor: '#b99f76', patternType: 'clouds', patternColor: '#6f5a3e', tailStyle: 'fluffy', earTint: '#594832' })
+  },
+  {
+    id: 'cougar',
+    name: 'Cougar',
+    scientific: 'Puma concolor',
+    region: 'North & South America',
+    status: 'Least Concern',
+    statusClass: 'status-least-concern',
+    lifespan: '8–10 yrs wild (20+ captive)',
+    weight: '75 – 250 lbs',
+    voice: 'Whistles & Screams',
+    tags: ['americas'],
+    description: 'Also called mountain lion or puma, its coat is a uniform tawny shade ("concolor") with powerful hind legs for explosive ambushes.',
+    bullets: [
+      'Ranges from the Canadian Yukon down to southern Chile (Florida panther subpopulation is Endangered).',
+      'Long hind limbs allow vertical leaps of up to 18 feet.',
+      'Kittens are born with camouflage spots that fade by six months of age.'
+    ],
+    url: 'https://bigcatrescue.org/cougar-facts/',
+    imageUrl: makeCatSVG({ baseColor: '#b6895b', patternType: 'solid', earTint: '#5e4328' })
+  },
+  {
+    id: 'jaguar',
+    size: 0.74,
+    name: 'Jaguar',
+    scientific: 'Panthera onca',
+    region: 'Americas',
+    status: 'Near Threatened',
+    statusClass: 'status-near-threatened',
+    lifespan: '11–12 yrs wild (20+ captive)',
+    weight: '150 – 200 lbs',
+    voice: 'Deep Sawing Roar',
+    tags: ['panthera', 'americas'],
+    description: 'The largest feline in the Americas and the only Panthera species native to the New World, built stocky and muscular.',
+    bullets: [
+      'Rosettes contain distinctive small central spots—unlike a leopard’s open rosettes.',
+      'Diet spans 85+ species including capybaras, peccaries, fish, and caiman.',
+      'Famous for delivering a fatal skull-piercing bite rather than a neck bite.'
+    ],
+    url: 'https://bigcatrescue.org/jaguar-facts/',
+    imageUrl: makeCatSVG({ baseColor: '#d99838', patternType: 'jaguar-rosettes', patternColor: '#1c150e' }),
+    media: {
+      still:   'media/jaguar-still.webp',
+      walkIn:  'media/jaguar-walk-in.mp4',
+      walkOut: 'media/jaguar-walk-out.mp4'
+    }
+  }
+];
+

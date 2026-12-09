@@ -1,0 +1,42 @@
+WILD CAT RUNWAY: HOW TO PUT IT ON BIGCATRESCUE.ORG
+
+Squarespace can't host a folder of web files like this one, so the folder lives on a free host and Squarespace shows it inside a Code Block. Big Cat Rescue already hosts the conservation map this way on GitHub Pages (bigcatrescue.github.io/map), so the runway can go right next to it.
+
+
+STEP 1. PUT THE FOLDER ON GITHUB PAGES
+
+Unzip Wild-Cat-Runway.zip. Upload everything inside the wild-cat-runway folder to the same GitHub account that hosts the map, in a folder named runway. Keep the media folder and all the files together exactly as they are.
+
+Once GitHub publishes it, these addresses will work:
+
+  The great cats runway:     https://bigcatrescue.github.io/runway/
+  Tiger on its own:          https://bigcatrescue.github.io/runway/tiger.html
+  Lion on its own:           https://bigcatrescue.github.io/runway/lion.html
+  Jaguar on its own:         https://bigcatrescue.github.io/runway/jaguar.html
+  Leopard on its own:        https://bigcatrescue.github.io/runway/leopard.html
+  Snow leopard on its own:   https://bigcatrescue.github.io/runway/snow-leopard.html
+
+
+STEP 2. ADD IT TO A SQUARESPACE PAGE
+
+Edit the page, click the + to add a block, choose Code, make sure it is set to HTML, delete the sample text, and paste one of the snippets below. Then save and publish. Widen the Code Block to the full width of the page so the cats have room.
+
+For the full runway (best on a wide page section):
+
+<iframe src="https://bigcatrescue.github.io/runway/" style="width:100%; height:820px; border:0;" loading="lazy" title="Wild Cat Runway: the great cats"></iframe>
+
+For one cat on its species page (change tiger.html to lion.html, jaguar.html, leopard.html or snow-leopard.html):
+
+<iframe src="https://bigcatrescue.github.io/runway/tiger.html" style="width:100%; aspect-ratio:16/10; border:0;" loading="lazy" title="Tiger walking"></iframe>
+
+
+HOW IT BEHAVES
+
+The runway plays by itself. Each cat walks up from the line, growing to its true size, turns to face the visitor and pauses for half a second, then walks off to the left while the next cat steps up. The fact card for the cat in front pops open each time. The pause button stops the show; Next and Previous step through by hand.
+
+Each species page shows just that cat. It walks in when the visitor scrolls to it, holds facing the camera, and has a Walk Again button.
+
+
+CHANGING FACTS LATER
+
+All the cat facts (status, weight, lifespan, description and bullet points) are in one file, species-data.js. Edit that one file and both the runway and the species pages update.
