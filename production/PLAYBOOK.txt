@@ -1,0 +1,91 @@
+WILD CAT RUNWAY: PRODUCTION PLAYBOOK
+
+Everything needed to add another cat (for example the cougar or the clouded leopard) the same way the five great cats were made in December 2026.
+
+
+WHERE EVERYTHING LIVES
+
+Live site: https://bigcatrescue.github.io/runway/  (GitHub repository BigCatRescue/runway, published with GitHub Pages from the main branch)
+Species pages: tiger.html, lion.html, jaguar.html, leopard.html, snow-leopard.html, embedded with an iframe in a Squarespace Code Block on each bigcatrescue.org/conservation-news/<cat>-facts page
+Cat facts and settings: species-data.js (all seven species are already in it; cougar and clouded leopard just have no photoreal media yet)
+Clips and stills: media folder
+Production tools: this production folder
+Source clips: the original Higgsfield generations stay in the Big Cat Rescue Higgsfield library
+
+
+THE RECIPE FOR ONE CAT
+
+1. Still image (Higgsfield, Nano Banana Pro, 16:9, 2k)
+   A full-body side-profile photo of the cat walking toward the left on a seamless pure white studio background, with a soft contact shadow under the paws and generous space around it. Use the still prompt below. Check it closely before animating: markings, ears, tail, build.
+
+2. Walk-in clip (Higgsfield, Kling 3.0, pro mode, 10 seconds, sound off, 16:9, the still as the start image)
+   The cat walks left in profile for several steps, then turns to face the camera and stops looking into the lens.
+
+3. Walk-off clip (Kling 3.0, pro, 6 seconds, sound off, 16:9)
+   Take the LAST frame of the approved walk-in clip, upload it, and use it as the start image. The cat turns and walks off the left edge. Because it starts on the walk-in's last frame, the two clips join with no jump.
+
+4. Download both clips from Higgsfield and attach them in the chat. (Claude cannot download from Higgsfield's servers directly.)
+
+5. Run production/process_cat.sh <cat-id> <walk-in.mp4> <walk-out.mp4>
+   This flattens the studio lighting to pure white, builds the transparency mask so the cat is solid over other cats with a soft see-through shadow, writes the clips and transparent still into media, and creates the cat's standalone page.
+
+6. In species-data.js, add to that cat's entry:
+     size: (see the size table),
+     media: { still: 'media/<id>-still.webp', walkIn: 'media/<id>-walk-in.mp4', walkOut: 'media/<id>-walk-out.mp4' }
+   To put it on the main runway, add its id to RUNWAY_ORDER in index.html (the runway currently shows only the five great cats, by Carole's decision).
+
+7. Push to GitHub. GitHub Pages updates within a couple of minutes; browsers may show the old version for up to 10 minutes (add ?v=2 to the address to check sooner).
+
+
+ONE VERSION IS ENOUGH
+
+Carole decided one generation per step is enough; the second variant was rarely different. Only redo a step when something is anatomically wrong.
+
+
+STILL PROMPT (fill in the species block)
+
+Full-body photorealistic studio photograph of a wild adult [SPECIES, scientific name] walking calmly in a perfect side profile toward the left side of the frame, mid-stride in a natural relaxed feline walk with exactly four legs, head carried low and level with the shoulders, gaze forward. The entire animal is in frame with generous empty space on all sides. Seamless pure white infinity studio background, bright soft even studio lighting, a soft natural contact shadow directly beneath the paws, camera at shoulder height, 85mm lens, no props, no floor texture, no text.
+Species accuracy: [coat colour and how it shifts; exact marking pattern, shape, size and placement; face; eye colour; ears and ear backs; build and leg length; tail length, thickness and markings].
+Not a [common look-alike species], [features it must not have], not a cartoon, not a 3D render, not stylized. Ultra-detailed fur texture, natural anatomy, sharp focus, true-to-life wildlife photography realism.
+
+
+WALK-IN PROMPT
+
+Static locked-off camera, no camera movement, no zoom, no cuts. The same adult [species] walks slowly and calmly to the left in full side profile for the first several steps with a natural [gait description] feline gait. Then it slows, turns its head toward the camera, and smoothly pivots its whole body to face the viewer, taking one or two steps toward the camera and stopping in a calm frontal stance looking directly into the lens. It stays fully in frame the whole time. Its [key markings] stay exactly the same throughout. Seamless pure white studio background and soft floor shadow unchanged. Photorealistic wildlife footage, true anatomy, always exactly four legs and one tail, no morphing, no extra limbs.
+
+
+WALK-OFF PROMPT
+
+Static locked-off camera, no camera movement, no zoom, no cuts. The same adult [species], standing facing the camera, calmly turns its head and body toward the left side of the frame and walks away to the left in side profile, staying the same distance from the camera and not coming any closer. It keeps walking at an unhurried pace until its whole body, including the tail tip, has exited past the left edge of the frame, leaving only the empty white studio. [Key markings] stay exactly the same. Seamless pure white studio background and soft floor shadow unchanged. Photorealistic wildlife footage, true anatomy, always exactly four legs and one tail, no morphing, no extra limbs.
+
+
+ACCURACY LESSONS FROM THE FIRST FIVE
+
+Jaguar versus leopard: the jaguar's rosettes are larger and fewer, with small black spots INSIDE them; the leopard's are small, close-set and open, with NO inner spots. Say so explicitly in both prompts.
+Jaguar build: stocky, big blocky head, short thick legs, comparatively short tail.
+Snow leopard: the tail must be nearly as long as the body and thick all the way to the tip, and the ears small, rounded and set low. The first try came out with a short tail and tall ears; editing that still did not fix it. What worked was a fresh prompt that led with the tail, told the camera to pull back so the body fills only the left half of the frame, and described the ears in their own section.
+Lion: ask for a natural, slightly shaggy wild mane, not a groomed one, and a dark tail tuft.
+Walk-offs sometimes drift toward the camera; say "staying the same distance from the camera and not coming any closer".
+
+
+RELATIVE SIZE ON THE RUNWAY (the size value in species-data.js)
+
+All clips are framed the same so each cat keeps full detail; the page then shows true relative size, roughly the cube root of the weight ratio to the tiger, using the weights on the bigcatrescue.org fact pages.
+  Tiger 1, Lion 1.02, Jaguar 0.74, Leopard 0.62, Snow leopard 0.6
+  Suggested for later: Cougar about 0.68, Clouded leopard about 0.45
+
+
+HOW THE PAGES BEHAVE
+
+Main runway: plays by itself. The next cat starts walking from its small spot in the line, grows to full size as it comes forward, turns to face the visitor, and goes straight into its walk-off with no pause, while the next cat steps up. The fact card for the cat in front pops open each time and links to its fact page. On phones held upright the cats sit on top and the card below.
+Species pages: loop continuously while on screen (walk in, face the visitor, walk off, return about a second later), pause automatically when scrolled out of view, and have a Pause / Play button.
+
+
+EMBED CODES
+
+Main runway (taller on phones):
+<style>.wild-cat-runway{width:100%;height:820px;border:0}@media (max-width:700px){.wild-cat-runway{height:960px}}</style>
+<iframe class="wild-cat-runway" src="https://bigcatrescue.github.io/runway/" loading="lazy" title="Wild Cat Runway: the great cats"></iframe>
+
+A species page (change the file name and title):
+<iframe src="https://bigcatrescue.github.io/runway/tiger.html" style="width:100%; aspect-ratio:16/10; border:0;" loading="lazy" title="Tiger walking"></iframe>
