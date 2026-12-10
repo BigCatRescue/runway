@@ -106,4 +106,8 @@ For single-cat species pages, Carole prefers one continuous clip instead of a wa
 
 5. Higgsfield's download server (d8j0ntlcm91z4.cloudfront.net) is now allowed, so Claude can fetch finished clips directly; no need to download and attach.
 
-Done this way so far: Mountain lion (mountain-lion.html).
+Done this way so far: Mountain lion (mountain-lion.html), Clouded leopard (clouded-leopard.html).
+
+Clouded leopard notes: image models make the ears too large and the legs too long. An edit that asked only for slightly shorter, stouter legs worked; a second edit that asked only for smaller ears, with a real photo as the ear reference, helped a little. Feeding real photos into a fresh generation made things worse (it drifted back to longer legs). Walk: confident and relaxed, head up, tail held low and level; not the stealthy crouch of a mother with cubs on a trail cam.
+
+Audio: Kling 4.0 adds an invented soundtrack. The processing strips all audio (-an) and the pages play muted, so never publish AI-generated cat sounds.

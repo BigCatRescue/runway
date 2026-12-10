@@ -206,7 +206,9 @@ window.SPECIES = [
       'Rarely observed in the wild; threatened by rapid habitat loss and poaching.'
     ],
     url: 'https://bigcatrescue.org/conservation-news/clouded-leopard-facts',
-    imageUrl: makeCatSVG({ baseColor: '#b99f76', patternType: 'clouds', patternColor: '#6f5a3e', tailStyle: 'fluffy', earTint: '#594832' })
+    imageUrl: makeCatSVG({ baseColor: '#b99f76', patternType: 'clouds', patternColor: '#6f5a3e', tailStyle: 'fluffy', earTint: '#594832' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/clouded-leopard-loop.mp4' }
   },
   {
     id: 'cougar',
