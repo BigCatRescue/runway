@@ -296,5 +296,25 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/cheetah-loop.mp4' },
     pageMedia: { loop: 'media/cheetah-page-loop.mp4' }
+  },
+  {
+    id: 'andean-cat',
+    frame: { top: 0.11, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Andean Cat',
+    scientific: 'Leopardus jacobita',
+    region: 'High Andes of Argentina, Bolivia, Chile & Peru',
+    status: 'Endangered',
+    statusClass: 'status-endangered',
+    lifespan: 'Unknown',
+    weight: '7 – 15 lbs',
+    voice: 'Little recorded',
+    tags: ['threatened', 'americas'],
+    description: 'A ghostly grey cat of the high Andes, with rusty blotches and a very thick, ringed tail that helps it balance on steep rock.',
+    bullets: [],
+    url: 'https://bigcatrescue.org/andean-mountain-cat-facts/',
+    imageUrl: makeCatSVG({ baseColor: '#9a9a96', patternType: 'spots', patternColor: '#7a4a2a', tailStyle: 'fluffy', earTint: '#555' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/andean-cat-loop.mp4' },
+    pageMedia: { loop: 'media/andean-cat-page-loop.mp4' }
   }
 ];
