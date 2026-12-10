@@ -359,7 +359,7 @@ window.SPECIES = [
   },
   {
     id: 'bobcat',
-    frame: { top: 0.08, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    frame: { top: 0.04, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
     name: 'Bobcat',
     scientific: 'Lynx rufus',
     region: 'United States & Southern Canada',
