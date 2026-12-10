@@ -416,5 +416,25 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/chinese-mountain-cat-loop.mp4' },
     pageMedia: { loop: 'media/chinese-mountain-cat-page-loop.mp4' }
+  },
+  {
+    id: 'fishing-cat',
+    frame: { top: 0.06, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Fishing Cat',
+    scientific: 'Prionailurus viverrinus',
+    region: 'South & Southeast Asia',
+    status: 'Vulnerable',
+    statusClass: 'status-vulnerable',
+    lifespan: 'Unknown',
+    weight: '11 – 35 lbs',
+    voice: 'Chuckles, growls & hisses',
+    tags: ['threatened', 'asia'],
+    description: 'A stocky, wetland-loving cat with slightly webbed paws, striped head and rows of solid black spots.',
+    bullets: [],
+    url: 'https://bigcatrescue.org/fishing-cat-facts/',
+    imageUrl: makeCatSVG({ baseColor: '#8a8170', patternType: 'spots', patternColor: '#1c1a16', earTint: '#2a2620' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/fishing-cat-loop.mp4' },
+    pageMedia: { loop: 'media/fishing-cat-page-loop.mp4' }
   }
 ];

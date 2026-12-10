@@ -134,3 +134,4 @@ Black-footed cat (December 10): the model drifts hard toward Bengal and tabby ca
 Bobcat (December 10): text-only prompt (no reference photos) gave an accurate southern, heavily spotted bobcat on the first try; walk worked first try.
 Caracal (December 10): text-only prompt gave an accurate caracal on the first try; walk worked first try. Long ear tufts reach the top of the clip, so its page frame starts at 0.
 Chinese mountain cat (December 10): three of Carole's photos (incl. Jim Sanderson, Beijing Zoo) as references gave a correct still on the first try, with pale blue-grey eyes and a thick black-tipped ringed tail; walk worked first try.
+Fishing cat (December 10): three of Carole's photos as references gave a correct still first try; walk prompt asked for a long sloped face with very little nose break (Carole's note). The tail tip was still at the right edge on the last frame, so the solid page clip fades its last 0.4 s to white.
