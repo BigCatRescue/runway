@@ -88,7 +88,8 @@ Main runway (taller on phones):
 <iframe class="wild-cat-runway" src="https://bigcatrescue.github.io/runway/" loading="lazy" title="Wild Cat Runway: the great cats"></iframe>
 
 A species page (change the file name and title):
-<iframe src="https://bigcatrescue.github.io/runway/tiger.html" style="width:100%; aspect-ratio:16/10; border:0;" loading="lazy" title="Tiger walking"></iframe>
+<style>.bcr-cat{width:100%;aspect-ratio:2/1;border:0;display:block}@media (max-width:700px){.bcr-cat{aspect-ratio:auto;height:calc(48vw + 120px)}}</style>
+<iframe class="bcr-cat" src="https://bigcatrescue.github.io/runway/tiger.html" loading="lazy" title="Tiger walking"></iframe>
 
 SINGLE-CLIP METHOD FOR SMALLER CATS (December 10, 2026 onward)
 
@@ -111,3 +112,11 @@ Done this way so far: Mountain lion (mountain-lion.html), Clouded leopard (cloud
 Clouded leopard notes: image models make the ears too large and the legs too long. An edit that asked only for slightly shorter, stouter legs worked; a second edit that asked only for smaller ears, with a real photo as the ear reference, helped a little. Feeding real photos into a fresh generation made things worse (it drifted back to longer legs). Walk: confident and relaxed, head up, tail held low and level; not the stealthy crouch of a mother with cubs on a trail cam.
 
 Audio: Kling 4.0 adds an invented soundtrack. The processing strips all audio (-an) and the pages play muted, so never publish AI-generated cat sounds.
+
+SPECIES PAGE LAYOUT (December 10, 2026)
+
+Every single-cat page shows a small "AI-generated animation" note under the Latin name, along with the Big Cat Rescue label and IUCN status.
+Each cat's entry in species-data.js has frame: { top, bottom }, the band of the clip the cat actually uses; the empty studio above (and below) it is trimmed so the cat fills the embed. Measure it from the finished clip's transparency mask and leave a small margin so ears are never clipped.
+The page fits itself to whatever size the embed gives it, and the name bar always stays visible. Use the embed code above: 2 to 1 on computers, and taller on phones so the cat and the name bar both fit without scrolling.
+The five-cat runway (index.html) keeps its extra space on purpose, because it shows cats of very different sizes side by side.
+

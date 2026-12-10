@@ -28,7 +28,8 @@ For the full runway (best on a wide page section). The first line makes the fram
 
 For one cat on its species page (change tiger.html to lion.html, jaguar.html, leopard.html or snow-leopard.html):
 
-<iframe src="https://bigcatrescue.github.io/runway/tiger.html" style="width:100%; aspect-ratio:16/10; border:0;" loading="lazy" title="Tiger walking"></iframe>
+<style>.bcr-cat{width:100%;aspect-ratio:2/1;border:0;display:block}@media (max-width:700px){.bcr-cat{aspect-ratio:auto;height:calc(48vw + 120px)}}</style>
+<iframe class="bcr-cat" src="https://bigcatrescue.github.io/runway/tiger.html" loading="lazy" title="Tiger walking"></iframe>
 
 
 HOW IT BEHAVES

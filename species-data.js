@@ -1,5 +1,6 @@
 // Shared species data for the Wild Cat Runway and the standalone species pages.
 // Edit facts or media paths here once and both versions update.
+// `frame` = which horizontal band of the clip to show (trims empty studio above/below the cat).
 // `size` = how big the cat appears on the runway relative to the tiger (1). The AI clips are all
 // framed the same, so this restores true relative size (roughly the cube root of the weight ratio).
 // Stylized SVG generator so the demo works immediately offline.
@@ -86,6 +87,7 @@ function makeCatSVG({ baseColor, patternType, patternColor, hasMane = false, tai
 window.SPECIES = [
   {
     id: 'tiger',
+    frame: { top: 0.05, bottom: 1.0 },   // part of the clip the cat actually uses; the empty band is trimmed
     size: 1,
     name: 'Tiger',
     scientific: 'Panthera tigris',
@@ -112,6 +114,7 @@ window.SPECIES = [
   },
   {
     id: 'lion',
+    frame: { top: 0.0, bottom: 1.0 },   // part of the clip the cat actually uses; the empty band is trimmed
     size: 1.02,
     name: 'Lion',
     scientific: 'Panthera leo',
@@ -138,6 +141,7 @@ window.SPECIES = [
   },
   {
     id: 'leopard',
+    frame: { top: 0.13, bottom: 1.0 },   // part of the clip the cat actually uses; the empty band is trimmed
     size: 0.62,
     name: 'Leopard',
     scientific: 'Panthera pardus',
@@ -164,6 +168,7 @@ window.SPECIES = [
   },
   {
     id: 'snow-leopard',
+    frame: { top: 0.13, bottom: 1.0 },   // part of the clip the cat actually uses; the empty band is trimmed
     size: 0.6,
     name: 'Snow Leopard',
     scientific: 'Panthera uncia',
@@ -190,6 +195,7 @@ window.SPECIES = [
   },
   {
     id: 'clouded-leopard',
+    frame: { top: 0.13, bottom: 0.96 },   // part of the clip the cat actually uses; the empty band is trimmed
     name: 'Clouded Leopard',
     scientific: 'Neofelis nebulosa',
     region: 'South & SE Asia',
@@ -212,6 +218,7 @@ window.SPECIES = [
   },
   {
     id: 'cougar',
+    frame: { top: 0.09, bottom: 0.99 },   // part of the clip the cat actually uses; the empty band is trimmed
     name: 'Mountain Lion',
     scientific: 'Puma concolor',
     region: 'North & South America',
@@ -234,6 +241,7 @@ window.SPECIES = [
   },
   {
     id: 'jaguar',
+    frame: { top: 0.05, bottom: 1.0 },   // part of the clip the cat actually uses; the empty band is trimmed
     size: 0.74,
     name: 'Jaguar',
     scientific: 'Panthera onca',

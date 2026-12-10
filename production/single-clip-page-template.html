@@ -59,19 +59,38 @@
       font-weight: 600; cursor: pointer; transition: opacity 0.2s ease;
     }
     .replay:disabled { opacity: 0.35; cursor: default; }
+
+    /* ---- fit-to-frame layout: the cat area fills whatever space the embed gives it,
+            and the name bar always stays visible underneath ---- */
+    html, body { height: 100%; }
+    body { overflow: hidden; }
+    .card { max-width: none; height: 100%; display: flex; flex-direction: column; }
+    .stage { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; position: relative; overflow: hidden; }
+    .frame { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); overflow: hidden; }
+    .frame img, .frame canvas { position: absolute; left: 0; width: 100%; object-fit: fill; inset: auto; }
+    .bar { flex: 0 0 auto; padding: 10px 6px 8px; }
+    .ai-note { font-size: 9.5px; letter-spacing: 0.06em; color: #8e8e93; margin-top: 3px; }
+    @media (max-width: 520px) {
+      .name { font-size: 22px; }
+      .bar { gap: 8px; padding: 8px 4px 6px; }
+      .kicker { font-size: 9px; margin-bottom: 2px; }
+    }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="stage" id="stage">
-      <img id="still" alt="" />
-      <canvas id="canvas"></canvas>
+      <div class="frame" id="frame">
+        <img id="still" alt="" />
+        <canvas id="canvas"></canvas>
+      </div>
     </div>
     <div class="bar">
       <div>
         <div class="kicker">Big Cat Rescue · Species Profile</div>
         <div class="name" id="name"></div>
         <div class="sci" id="sci"></div>
+        <div class="ai-note">AI-generated animation</div>
       </div>
       <div class="right">
         <span class="badge" id="badge"></span>
@@ -98,6 +117,25 @@
     const badge = document.getElementById('badge');
     badge.textContent = `IUCN: ${cat.status}`;
     badge.className = `badge ${cat.statusClass}`;
+
+    // Show only the band of the clip the cat uses, as large as the space allows, sitting on the floor.
+    (function fitFrame() {
+      const band = cat.frame || { top: 0, bottom: 1 };
+      const CLIP_AR = 1280 / 714;                       // clip width / height
+      const span = band.bottom - band.top;
+      const ar = CLIP_AR / span;                        // width / height of the visible band
+      const frame = document.getElementById('frame');
+      const kids = frame.querySelectorAll('img, canvas');
+      kids.forEach(k => { k.style.height = (100 / span) + '%'; k.style.top = (-band.top / span * 100) + '%'; });
+      const size = () => {
+        const w = stage.clientWidth, h = stage.clientHeight;
+        let fw = w, fh = w / ar;
+        if (fh > h) { fh = h; fw = h * ar; }
+        frame.style.width = fw + 'px'; frame.style.height = fh + 'px';
+      };
+      new ResizeObserver(size).observe(stage);
+      size();
+    })();
     still.alt = `${cat.name} (${cat.scientific})`;
     if (media.still) still.src = media.still; else still.style.display = 'none';
 
