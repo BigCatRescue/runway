@@ -356,5 +356,25 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/black-footed-cat-loop.mp4' },
     pageMedia: { loop: 'media/black-footed-cat-page-loop.mp4' }
+  },
+  {
+    id: 'bobcat',
+    frame: { top: 0.08, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Bobcat',
+    scientific: 'Lynx rufus',
+    region: 'United States & Southern Canada',
+    status: 'Least Concern',
+    statusClass: 'status-least-concern',
+    lifespan: 'Unknown',
+    weight: '13 – 30 lbs',
+    voice: 'Yowls, hisses & purrs',
+    tags: ['americas'],
+    description: 'A spotted, short-tailed wild cat of North America, with a facial ruff and a tail tip that is black on top and white underneath.',
+    bullets: [],
+    url: 'https://bigcatrescue.org/bobcat-facts/',
+    imageUrl: makeCatSVG({ baseColor: '#a88a62', patternType: 'spots', patternColor: '#2a2018', earTint: '#3a2a1a' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/bobcat-loop.mp4' },
+    pageMedia: { loop: 'media/bobcat-page-loop.mp4' }
   }
 ];
