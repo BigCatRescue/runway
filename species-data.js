@@ -110,7 +110,8 @@ window.SPECIES = [
       still:   'media/tiger-still.webp',
       walkIn:  'media/tiger-walk-in.mp4',
       walkOut: 'media/tiger-walk-out.mp4'
-    }
+    },
+    pageMedia: { walkIn: 'media/tiger-page-walk-in.mp4', walkOut: 'media/tiger-page-walk-out.mp4' }
   },
   {
     id: 'lion',
@@ -137,7 +138,8 @@ window.SPECIES = [
       still:   'media/lion-still.webp',
       walkIn:  'media/lion-walk-in.mp4',
       walkOut: 'media/lion-walk-out.mp4'
-    }
+    },
+    pageMedia: { walkIn: 'media/lion-page-walk-in.mp4', walkOut: 'media/lion-page-walk-out.mp4' }
   },
   {
     id: 'leopard',
@@ -164,7 +166,8 @@ window.SPECIES = [
       still:   'media/leopard-still.webp',
       walkIn:  'media/leopard-walk-in.mp4',
       walkOut: 'media/leopard-walk-out.mp4'
-    }
+    },
+    pageMedia: { walkIn: 'media/leopard-page-walk-in.mp4', walkOut: 'media/leopard-page-walk-out.mp4' }
   },
   {
     id: 'snow-leopard',
@@ -214,7 +217,8 @@ window.SPECIES = [
     url: 'https://bigcatrescue.org/conservation-news/clouded-leopard-facts',
     imageUrl: makeCatSVG({ baseColor: '#b99f76', patternType: 'clouds', patternColor: '#6f5a3e', tailStyle: 'fluffy', earTint: '#594832' }),
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
-    media: { loop: 'media/clouded-leopard-loop.mp4' }
+    media: { loop: 'media/clouded-leopard-loop.mp4' },
+    pageMedia: { loop: 'media/clouded-leopard-page-loop.mp4' }
   },
   {
     id: 'cougar',
@@ -237,7 +241,8 @@ window.SPECIES = [
     url: 'https://bigcatrescue.org/conservation-news/cougar-facts',
     imageUrl: makeCatSVG({ baseColor: '#b6895b', patternType: 'solid', earTint: '#5e4328' }),
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
-    media: { loop: 'media/cougar-loop.mp4' }
+    media: { loop: 'media/cougar-loop.mp4' },
+    pageMedia: { loop: 'media/cougar-page-loop.mp4' }
   },
   {
     id: 'jaguar',
@@ -264,7 +269,8 @@ window.SPECIES = [
       still:   'media/jaguar-still.webp',
       walkIn:  'media/jaguar-walk-in.mp4',
       walkOut: 'media/jaguar-walk-out.mp4'
-    }
+    },
+    pageMedia: { walkIn: 'media/jaguar-page-walk-in.mp4', walkOut: 'media/jaguar-page-walk-out.mp4' }
   }
 ];
 

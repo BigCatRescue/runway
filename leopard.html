@@ -105,7 +105,8 @@
     // Which cat this page shows. A ?species=... link parameter can override it.
     const SPECIES_ID = new URLSearchParams(location.search).get('species') || 'leopard';
     const cat = window.SPECIES.find(c => c.id === SPECIES_ID) || window.SPECIES[0];
-    const media = cat.media || {};
+    // Single-cat pages use solid (unmasked) clips listed in pageMedia, so bright white fur is never cut out.
+    const media = Object.assign({}, cat.media || {}, cat.pageMedia || {});
 
     const stage = document.getElementById('stage');
     const still = document.getElementById('still');

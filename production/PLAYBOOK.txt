@@ -120,3 +120,6 @@ Each cat's entry in species-data.js has frame: { top, bottom }, the band of the 
 The page fits itself to whatever size the embed gives it, and the name bar always stays visible. Use the embed code above: 2 to 1 on computers, and taller on phones so the cat and the name bar both fit without scrolling.
 The five-cat runway (index.html) keeps its extra space on purpose, because it shows cats of very different sizes side by side.
 
+
+SOLID CLIPS FOR SINGLE-CAT PAGES (added December 10, 2026)
+The transparency mask can mistake bright white fur (snow leopard chest and belly) for backdrop and cut holes in it. Single-cat pages never show anything behind the cat, so they use solid clips instead. Run: python3 production/solid.py <flattened clip from whiten.py with NOSNAP=1> media/<id>-page-....mp4. It eases only smooth, near-white backdrop tones to pure white and writes the stacked format with a fully opaque alpha half. List the files under pageMedia in species-data.js; the page templates use pageMedia first. The five-cat runway keeps using the masked clips in media, because there the cats overlap.
