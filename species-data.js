@@ -396,5 +396,25 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/caracal-loop.mp4' },
     pageMedia: { loop: 'media/caracal-page-loop.mp4' }
+  },
+  {
+    id: 'chinese-mountain-cat',
+    frame: { top: 0.05, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Chinese Mountain Cat',
+    scientific: 'Felis bieti',
+    region: 'Eastern Tibetan Plateau, China',
+    status: 'Vulnerable',
+    statusClass: 'status-vulnerable',
+    lifespan: 'Unknown',
+    weight: '10 – 20 lbs',
+    voice: 'Little recorded',
+    tags: ['threatened', 'asia'],
+    description: 'The "grass cat" of the Tibetan Plateau, with long, dense, nearly plain fur and a thick, ringed, black-tipped tail.',
+    bullets: [],
+    url: 'https://bigcatrescue.org/chinese-mountain-cat-facts/',
+    imageUrl: makeCatSVG({ baseColor: '#a8957a', patternType: 'solid', earTint: '#8a6a4a' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/chinese-mountain-cat-loop.mp4' },
+    pageMedia: { loop: 'media/chinese-mountain-cat-page-loop.mp4' }
   }
 ];
