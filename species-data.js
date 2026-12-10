@@ -316,5 +316,25 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/andean-cat-loop.mp4' },
     pageMedia: { loop: 'media/andean-cat-page-loop.mp4' }
+  },
+  {
+    id: 'bay-cat',
+    frame: { top: 0.08, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Bay Cat',
+    scientific: 'Catopuma badia',
+    region: 'Borneo',
+    status: 'Endangered',
+    statusClass: 'status-endangered',
+    lifespan: 'Unknown',
+    weight: '5 – 10 lbs',
+    voice: 'Little recorded',
+    tags: ['threatened', 'asia'],
+    description: 'A rarely seen, long-tailed chestnut-red cat found only on the island of Borneo.',
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/bay-cat-facts',
+    imageUrl: makeCatSVG({ baseColor: '#a5532a', patternType: 'solid', earTint: '#4a2a18' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/bay-cat-loop.mp4' },
+    pageMedia: { loop: 'media/bay-cat-page-loop.mp4' }
   }
 ];
