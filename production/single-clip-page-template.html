@@ -112,7 +112,7 @@
 
     function pass() {
       if (!shouldRun()) { running = false; return; }
-      clip.onended = () => { gapTimer = setTimeout(pass, GAP_MS); };
+      clip.onended = () => { player.clear(); gapTimer = setTimeout(pass, GAP_MS); };   // empty stage between passes
       player.play(clip).then(() => stage.classList.add('show-video')).catch(() => { running = false; });
     }
 

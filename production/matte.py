@@ -61,6 +61,7 @@ def matte(f):
     a_shadow = np.clip((dark - 8.0) / 247.0, 0, 1)   # ignore faint backdrop haze          # soft floor shadow as see-through black
     a = np.maximum(a_solid, a_shadow)
     a[a < 0.02] = 0
+    a[:, :3] = 0; a[:, -3:] = 0          # hide colour fringe on the frame's outer columns
     # colour that reproduces the original exactly when laid over white
     safe = np.maximum(a, 1e-3)[..., None]
     c = (o - (1 - a[..., None]) * 255.0) / safe

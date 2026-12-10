@@ -89,3 +89,21 @@ Main runway (taller on phones):
 
 A species page (change the file name and title):
 <iframe src="https://bigcatrescue.github.io/runway/tiger.html" style="width:100%; aspect-ratio:16/10; border:0;" loading="lazy" title="Tiger walking"></iframe>
+
+SINGLE-CLIP METHOD FOR SMALLER CATS (December 10, 2026 onward)
+
+For single-cat species pages, Carole prefers one continuous clip instead of a walk-in plus a walk-off: the cat walks in, stops and looks at the viewer for about three seconds while it breathes, blinks, flicks an ear and sways its tail, then walks off. The clip starts and ends on an empty white stage, so it loops with no join. The mountain lion was the first one made this way.
+
+1. Still: the cat standing in the middle of the frame, body in profile, head turned to look into the camera, taking up a little under half the frame width (Nano Banana Pro, 16:9, 2k).
+   RULE: walk in the direction the still's body faces. The mountain lion's body faced right, so it walks in from the left and off to the right. When the first try told it to walk the other way, Kling spun the cat around to match the still. If a still faces left, walk right to left instead.
+
+2. Clip (Kling 4.0, image-to-video, 1080p, 15 seconds, 16:9, about 56 credits): start image = production/empty_stage.png (plain white), middle frame (image_references) = the still, end image = the same empty stage.
+   Prompt: one continuous shot, static camera, begins on the empty studio, the cat walks in from the [LEFT] edge facing and moving [RIGHT] the whole time, slows and stops still facing [right] exactly as in the reference frame and only turns its head to the camera, about three seconds of breathing, a slow blink, a small ear flick, a slight weight shift and a gentle tail sway, then turns its head forward and keeps walking [RIGHT] at the same pace and distance until its whole body and tail tip have left the frame, ends on the empty studio, never turns around, markings stay the same, exactly four legs and one tail, no second animal.
+
+3. Clean up: scale to 1280 wide, run whiten.py with NOSNAP=1, then matte.py to make media/<id>-loop.mp4.
+
+4. In species-data.js give the cat  media: { loop: 'media/<id>-loop.mp4' }  and build its page from production/single-clip-page-template.html (replace __ID__ with the species id and __NAME__ with the name).
+
+5. Higgsfield's download server (d8j0ntlcm91z4.cloudfront.net) is now allowed, so Claude can fetch finished clips directly; no need to download and attach.
+
+Done this way so far: Mountain lion (mountain-lion.html).

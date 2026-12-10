@@ -210,7 +210,7 @@ window.SPECIES = [
   },
   {
     id: 'cougar',
-    name: 'Cougar',
+    name: 'Mountain Lion',
     scientific: 'Puma concolor',
     region: 'North & South America',
     status: 'Least Concern',
@@ -226,7 +226,9 @@ window.SPECIES = [
       'Kittens are born with camouflage spots that fade by six months of age.'
     ],
     url: 'https://bigcatrescue.org/conservation-news/cougar-facts',
-    imageUrl: makeCatSVG({ baseColor: '#b6895b', patternType: 'solid', earTint: '#5e4328' })
+    imageUrl: makeCatSVG({ baseColor: '#b6895b', patternType: 'solid', earTint: '#5e4328' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/cougar-loop.mp4' }
   },
   {
     id: 'jaguar',
