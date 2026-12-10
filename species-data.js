@@ -336,5 +336,25 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/bay-cat-loop.mp4' },
     pageMedia: { loop: 'media/bay-cat-page-loop.mp4' }
+  },
+  {
+    id: 'black-footed-cat',
+    frame: { top: 0.1, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Black-footed Cat',
+    scientific: 'Felis nigripes',
+    region: 'Southern Africa',
+    status: 'Vulnerable',
+    statusClass: 'status-vulnerable',
+    lifespan: 'Unknown',
+    weight: '2.8 – 4.25 lbs',
+    voice: 'Loud calls for its size',
+    tags: ['threatened', 'africa'],
+    description: 'The smallest wild cat in Africa, with heavy black spots, ringed legs and black soles on its feet.',
+    bullets: [],
+    url: 'https://bigcatrescue.org/black-footed-cat-facts/',
+    imageUrl: makeCatSVG({ baseColor: '#c8ad84', patternType: 'spots', patternColor: '#151210', earTint: '#7a6248' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/black-footed-cat-loop.mp4' },
+    pageMedia: { loop: 'media/black-footed-cat-page-loop.mp4' }
   }
 ];
