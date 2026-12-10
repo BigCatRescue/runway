@@ -272,6 +272,29 @@ window.SPECIES = [
       walkOut: 'media/jaguar-walk-out.mp4'
     },
     pageMedia: { walkIn: 'media/jaguar-page-walk-in.mp4', walkOut: 'media/jaguar-page-walk-out.mp4' }
+  },
+  {
+    id: 'cheetah',
+    frame: { top: 0.09, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Cheetah',
+    scientific: 'Acinonyx jubatus',
+    region: 'Africa & Iran',
+    status: 'Vulnerable',
+    statusClass: 'status-vulnerable',
+    lifespan: 'Up to 14 yrs wild (longer captive)',
+    weight: '46 – 159 lbs',
+    voice: 'Chirps, Purrs & Barks',
+    tags: ['threatened', 'africa'],
+    description: 'The fastest land mammal, built like a greyhound, with solid black spots and black tear marks that cut the glare of the midday sun.',
+    bullets: [
+      'Sprints up to 64 mph to catch prey, hunting by day to avoid lions and hyenas.',
+      'Now found in only about 9% of its historic range; the Asiatic cheetah survives only in Iran.',
+      'Males often live in coalitions of brothers, while females raise their cubs alone.'
+    ],
+    url: 'https://bigcatrescue.org/conservation-news/cheetah-facts',
+    imageUrl: makeCatSVG({ baseColor: '#d1a45c', patternType: 'spots', patternColor: '#1c1712', earTint: '#5e4328' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/cheetah-loop.mp4' },
+    pageMedia: { loop: 'media/cheetah-page-loop.mp4' }
   }
 ];
-
