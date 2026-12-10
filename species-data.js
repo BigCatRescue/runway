@@ -171,7 +171,7 @@ window.SPECIES = [
   },
   {
     id: 'snow-leopard',
-    frame: { top: 0.13, bottom: 1.0 },   // part of the clip the cat actually uses; the empty band is trimmed
+    frame: { top: 0.15, bottom: 0.94 },   // part of the clip the cat actually uses; the empty band is trimmed
     size: 0.6,
     name: 'Snow Leopard',
     scientific: 'Panthera uncia',
@@ -194,7 +194,8 @@ window.SPECIES = [
       still:   'media/snow-leopard-still.webp',
       walkIn:  'media/snow-leopard-walk-in.mp4',
       walkOut: 'media/snow-leopard-walk-out.mp4'
-    }
+    },
+    pageMedia: { loop: 'media/snow-leopard-page-loop.mp4', still: null }
   },
   {
     id: 'clouded-leopard',

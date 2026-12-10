@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Snow Leopard — Wild Cat Runway</title>
-  <meta name="claude:search" content="A single photorealistic big cat walks in, turns to face the viewer and holds, with its name, scientific name and conservation status below and a button to watch it walk again. Made to be embedded on a species profile page." />
+  <meta name="claude:search" content="A single photorealistic wild cat walks in from the right, turns to face the viewer while breathing and blinking, then walks off to the left, repeating while on screen. Its name, scientific name and conservation status sit below with a pause button. Made to be embedded on a species profile page." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -105,14 +105,12 @@
     // Which cat this page shows. A ?species=... link parameter can override it.
     const SPECIES_ID = new URLSearchParams(location.search).get('species') || 'snow-leopard';
     const cat = window.SPECIES.find(c => c.id === SPECIES_ID) || window.SPECIES[0];
-    const media = cat.media || {};
+    // Single-cat pages use solid (unmasked) clips listed in pageMedia, so bright white fur is never cut out.
+    const media = Object.assign({}, cat.media || {}, cat.pageMedia || {});
 
     const stage = document.getElementById('stage');
     const still = document.getElementById('still');
     const replay = document.getElementById('replay');
-    const player = media.walkIn ? new AlphaPlayer(document.getElementById('canvas')) : null;
-    const vIn = media.walkIn ? AlphaPlayer.makeVideo(media.walkIn) : null;
-    const vOut = media.walkOut ? AlphaPlayer.makeVideo(media.walkOut) : null;
 
     document.title = `${cat.name} — Wild Cat Runway`;
     document.getElementById('name').textContent = cat.name;
@@ -139,62 +137,40 @@
       new ResizeObserver(size).observe(stage);
       size();
     })();
-    still.src = media.still || cat.imageUrl;
     still.alt = `${cat.name} (${cat.scientific})`;
+    if (media.still) still.src = media.still; else still.style.display = 'none';
 
-    // Continuous show: walk in, turn to face the visitor, walk off, short gap, repeat.
-    // It runs only while the cat is on screen and the visitor hasn't paused it.
-    const GAP_MS = 900;        // empty stage between the walk-off and the next walk-in
-    let running = false;       // the loop is currently going
-    let paused = false;        // visitor pressed Pause
-    let visible = false;       // the cat is scrolled into view
-    let gapTimer = null;
-
-    function playClip(v, onDone, fadeAtEnd) {
-      v.onended = onDone;
-      v.ontimeupdate = () => {
-        if (fadeAtEnd && v.duration && v.duration - v.currentTime < 0.6) stage.classList.add('fading');
-      };
-      player.play(v).then(() => stage.classList.add('show-video')).catch(() => onDone());
-    }
-
-    function walkIn() {
-      if (!shouldRun()) { running = false; return; }
-      stage.classList.remove('fading');
-      playClip(vIn, () => {                      // straight from facing the camera into the walk-off
-        if (vOut) walkOut(); else gapTimer = setTimeout(walkIn, 2500);
-      });
-    }
-
-    function walkOut() {
-      if (!shouldRun()) { running = false; return; }
-      playClip(vOut, () => {
-        stage.classList.remove('show-video');
-        player.clear();
-        gapTimer = setTimeout(() => { stage.classList.remove('fading'); walkIn(); }, GAP_MS);
-      }, true);
-    }
+    // One continuous clip: the cat walks in from the right, faces the visitor (breathing, blinking),
+    // then walks off to the left. The clip starts and ends on an empty stage, so it simply repeats.
+    const GAP_MS = 1200;        // empty stage between passes
+    const player = media.loop ? new AlphaPlayer(document.getElementById('canvas')) : null;
+    const clip = media.loop ? AlphaPlayer.makeVideo(media.loop) : null;
+    let paused = false, visible = false, running = false, gapTimer = null;
 
     function shouldRun() { return visible && !paused; }
+
+    function pass() {
+      if (!shouldRun()) { running = false; return; }
+      clip.onended = () => { player.clear(); gapTimer = setTimeout(pass, GAP_MS); };   // empty stage between passes
+      player.play(clip).then(() => stage.classList.add('show-video')).catch(() => { running = false; });
+    }
 
     function start() {
       if (running || !shouldRun() || !player) return;
       running = true;
-      // pick up where it left off if a clip was paused part-way
-      const cur = player.video;
-      if (cur && cur.currentTime > 0 && !cur.ended) {
-        cur.play().then(() => player.play && requestAnimationFrame(function loop() {
-          player.draw(); if (!cur.paused && !cur.ended) requestAnimationFrame(loop);
-        })).catch(walkIn);
+      if (clip.currentTime > 0 && !clip.ended) {           // resume mid-pass
+        clip.play().then(() => requestAnimationFrame(function loop() {
+          player.draw(); if (!clip.paused && !clip.ended) requestAnimationFrame(loop);
+        })).catch(pass);
       } else {
-        walkIn();
+        pass();
       }
     }
 
     function stop() {
       running = false;
       clearTimeout(gapTimer);
-      if (player && player.video) player.video.pause();
+      if (clip) clip.pause();
     }
 
     replay.addEventListener('click', () => {
@@ -203,7 +179,7 @@
       if (paused) stop(); else start();
     });
 
-    if (!media.walkIn) {
+    if (!clip) {
       replay.style.display = 'none';
     } else {
       const io = new IntersectionObserver(entries => {
