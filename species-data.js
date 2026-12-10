@@ -436,5 +436,25 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/fishing-cat-loop.mp4' },
     pageMedia: { loop: 'media/fishing-cat-page-loop.mp4' }
+  },
+  {
+    id: 'flat-headed-cat',
+    frame: { top: 0.1, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Flat-headed Cat',
+    scientific: 'Prionailurus planiceps',
+    region: 'Southeast Asia',
+    status: 'Endangered',
+    statusClass: 'status-endangered',
+    lifespan: 'Unknown',
+    weight: '4 – 6 lbs',
+    voice: 'Little recorded',
+    tags: ['threatened', 'asia'],
+    description: 'A small, otter-like wetland cat with a flattened skull, tiny ears, huge close-set eyes and webbed feet.',
+    bullets: [],
+    url: 'https://bigcatrescue.org/flat-headed-cat-facts/',
+    imageUrl: makeCatSVG({ baseColor: '#6e5f52', patternType: 'solid', earTint: '#b8643a' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/flat-headed-cat-loop.mp4' },
+    pageMedia: { loop: 'media/flat-headed-cat-page-loop.mp4' }
   }
 ];

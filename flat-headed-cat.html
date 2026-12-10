@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flat-headed Cat — Wild Cat Runway</title>
+  <meta name="claude:search" content="A single photorealistic wild cat walks in from the right, turns to face the viewer while breathing and blinking, then walks off to the left, repeating while on screen. Its name, scientific name and conservation status sit below with a pause button. Made to be embedded on a species profile page." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink: #141414; --muted: #6e6e73; --border: #e5e5e7; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #fff; color: var(--ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+
+    .card { width: 100%; max-width: 1100px; margin: 0 auto; }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #fff;
+    }
+    .stage img, .stage canvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: contain;
+      transition: opacity 0.3s ease;
+    }
+    .stage canvas { opacity: 0; }
+    .stage.show-video canvas { opacity: 1; }
+    .stage.show-video img { opacity: 0; transition-delay: 0.05s; }
+    .stage.fading canvas { opacity: 0; transition: opacity 0.5s ease; }
+
+    .bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 4px 6px;
+      border-top: 1px solid var(--border);
+    }
+    .kicker { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 700; line-height: 1; }
+    .sci { font-size: 12px; font-style: italic; color: var(--muted); margin-top: 3px; }
+    .right { display: flex; align-items: center; gap: 10px; }
+
+    .badge {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 5px 10px; border-radius: 999px;
+    }
+    .status-endangered { background: #fde8e8; color: #b91c1c; }
+    .status-vulnerable { background: #fef3c7; color: #b45309; }
+    .status-near-threatened { background: #e0f2fe; color: #0369a1; }
+    .status-least-concern { background: #dcfce7; color: #15803d; }
+
+    .replay {
+      background: var(--ink); color: #fff; border: none; border-radius: 999px;
+      padding: 9px 16px; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      font-weight: 600; cursor: pointer; transition: opacity 0.2s ease;
+    }
+    .replay:disabled { opacity: 0.35; cursor: default; }
+
+    /* ---- fit-to-frame layout: the cat area fills whatever space the embed gives it,
+            and the name bar always stays visible underneath ---- */
+    html, body { height: 100%; }
+    body { overflow: hidden; }
+    .card { max-width: none; height: 100%; display: flex; flex-direction: column; }
+    .stage { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; position: relative; overflow: hidden; }
+    .frame { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); overflow: hidden; }
+    .frame img, .frame canvas { position: absolute; left: 0; width: 100%; object-fit: fill; inset: auto; }
+    .bar { flex: 0 0 auto; padding: 10px 6px 8px; }
+    .ai-note { font-size: 9.5px; letter-spacing: 0.06em; color: #8e8e93; margin-top: 3px; }
+    @media (max-width: 520px) {
+      .name { font-size: 22px; }
+      .bar { gap: 8px; padding: 8px 4px 6px; }
+      .kicker { font-size: 9px; margin-bottom: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="stage" id="stage">
+      <div class="frame" id="frame">
+        <img id="still" alt="" />
+        <canvas id="canvas"></canvas>
+      </div>
+    </div>
+    <div class="bar">
+      <div>
+        <div class="kicker">Big Cat Rescue · Species Profile</div>
+        <div class="name" id="name"></div>
+        <div class="sci" id="sci"></div>
+        <div class="ai-note">AI-generated animation</div>
+      </div>
+      <div class="right">
+        <span class="badge" id="badge"></span>
+        <button class="replay" id="replay">❚❚ Pause</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="species-data.js"></script>
+  <script src="alpha-player.js"></script>
+  <script>
+    // Which cat this page shows. A ?species=... link parameter can override it.
+    const SPECIES_ID = new URLSearchParams(location.search).get('species') || 'flat-headed-cat';
+    const cat = window.SPECIES.find(c => c.id === SPECIES_ID) || window.SPECIES[0];
+    // Single-cat pages use solid (unmasked) clips listed in pageMedia, so bright white fur is never cut out.
+    const media = Object.assign({}, cat.media || {}, cat.pageMedia || {});
+
+    const stage = document.getElementById('stage');
+    const still = document.getElementById('still');
+    const replay = document.getElementById('replay');
+
+    document.title = `${cat.name} — Wild Cat Runway`;
+    document.getElementById('name').textContent = cat.name;
+    document.getElementById('sci').textContent = cat.scientific;
+    const badge = document.getElementById('badge');
+    badge.textContent = `IUCN: ${cat.status}`;
+    badge.className = `badge ${cat.statusClass}`;
+
+    // Show only the band of the clip the cat uses, as large as the space allows, sitting on the floor.
+    (function fitFrame() {
+      const band = cat.frame || { top: 0, bottom: 1 };
+      const CLIP_AR = 1280 / 714;                       // clip width / height
+      const span = band.bottom - band.top;
+      const ar = CLIP_AR / span;                        // width / height of the visible band
+      const frame = document.getElementById('frame');
+      const kids = frame.querySelectorAll('img, canvas');
+      kids.forEach(k => { k.style.height = (100 / span) + '%'; k.style.top = (-band.top / span * 100) + '%'; });
+      const size = () => {
+        const w = stage.clientWidth, h = stage.clientHeight;
+        let fw = w, fh = w / ar;
+        if (fh > h) { fh = h; fw = h * ar; }
+        frame.style.width = fw + 'px'; frame.style.height = fh + 'px';
+      };
+      new ResizeObserver(size).observe(stage);
+      size();
+    })();
+    still.alt = `${cat.name} (${cat.scientific})`;
+    if (media.still) still.src = media.still; else still.style.display = 'none';
+
+    // One continuous clip: the cat walks in from the right, faces the visitor (breathing, blinking),
+    // then walks off to the left. The clip starts and ends on an empty stage, so it simply repeats.
+    const GAP_MS = 1200;        // empty stage between passes
+    const player = media.loop ? new AlphaPlayer(document.getElementById('canvas')) : null;
+    const clip = media.loop ? AlphaPlayer.makeVideo(media.loop) : null;
+    let paused = false, visible = false, running = false, gapTimer = null;
+
+    function shouldRun() { return visible && !paused; }
+
+    function pass() {
+      if (!shouldRun()) { running = false; return; }
+      clip.onended = () => { player.clear(); gapTimer = setTimeout(pass, GAP_MS); };   // empty stage between passes
+      player.play(clip).then(() => stage.classList.add('show-video')).catch(() => { running = false; });
+    }
+
+    function start() {
+      if (running || !shouldRun() || !player) return;
+      running = true;
+      if (clip.currentTime > 0 && !clip.ended) {           // resume mid-pass
+        clip.play().then(() => requestAnimationFrame(function loop() {
+          player.draw(); if (!clip.paused && !clip.ended) requestAnimationFrame(loop);
+        })).catch(pass);
+      } else {
+        pass();
+      }
+    }
+
+    function stop() {
+      running = false;
+      clearTimeout(gapTimer);
+      if (clip) clip.pause();
+    }
+
+    replay.addEventListener('click', () => {
+      paused = !paused;
+      replay.textContent = paused ? '▶ Play' : '❚❚ Pause';
+      if (paused) stop(); else start();
+    });
+
+    if (!clip) {
+      replay.style.display = 'none';
+    } else {
+      const io = new IntersectionObserver(entries => {
+        visible = entries.some(e => e.isIntersecting);
+        if (visible) start(); else stop();
+      }, { threshold: 0.3 });
+      io.observe(stage);
+    }
+  </script>
+</body>
+</html>
