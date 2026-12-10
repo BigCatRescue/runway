@@ -376,5 +376,25 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/bobcat-loop.mp4' },
     pageMedia: { loop: 'media/bobcat-page-loop.mp4' }
+  },
+  {
+    id: 'caracal',
+    frame: { top: 0.0, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Caracal',
+    scientific: 'Caracal caracal',
+    region: 'Africa, Arabia, Central Asia & India',
+    status: 'Least Concern',
+    statusClass: 'status-least-concern',
+    lifespan: 'Unknown',
+    weight: 'Up to 40 lbs',
+    voice: 'Growls, hisses & purrs',
+    tags: ['africa', 'asia'],
+    description: 'The largest of Africa\'s small cats, with long black ear tufts and black-backed ears that give it its name.',
+    bullets: [],
+    url: 'https://bigcatrescue.org/caracal-facts/',
+    imageUrl: makeCatSVG({ baseColor: '#b07a4a', patternType: 'solid', earTint: '#1a1410' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/caracal-loop.mp4' },
+    pageMedia: { loop: 'media/caracal-page-loop.mp4' }
   }
 ];
