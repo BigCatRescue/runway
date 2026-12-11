@@ -146,3 +146,4 @@ JAGUARUNDI NOTE (jaguarundi, Dec 2026): first still came out puma-like with tall
 
 LYNXES (Dec 2026): Canada, Iberian and Siberian made unattended from text prompts only (no reference photos given). Higgsfield allows only 2 video jobs at once. Every clip now gets a 0.3 s fade in and 0.4 s fade out to white (see /home/claude/proc.sh). Frames: canada 0.04-0.98, iberian 0.04-0.99, siberian 0.05-0.98.
 Siberian lynx remade Dec 10 from Carole's Florida sanctuary photos (Apollo, Zeus, Willow, Natasha), with thicker winter fur. Media renamed -v2 so browsers don't show the cached old clip.
+Dec 11: margay, ocelot, serval, Pallas's cat, wildcat (European, Felis silvestris) added. Stills from text prompts; margay/ocelot/Pallas stills mirrored to face right. Names with apostrophes need double quotes in species-data.js. Higgsfield image limit 4 at once, video limit 2.

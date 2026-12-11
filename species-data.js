@@ -596,5 +596,90 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/siberian-lynx-v2-loop.mp4' },
     pageMedia: { loop: 'media/siberian-lynx-v2-page-loop.mp4' }
+  },
+  {
+    id: 'margay',
+    frame: { top: 0.11, bottom: 0.95 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Margay',
+    scientific: 'Leopardus wiedii',
+    region: 'Mexico to northern Argentina',
+    status: 'Near Threatened',
+    statusClass: 'status-near-threatened',
+    tags: ['americas'],
+    description: "A small, big-eyed tree cat with a very long tail and ankles that let it climb down trunks head-first.",
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/margay-facts',
+    imageUrl: makeCatSVG({ baseColor: '#b08850', patternType: 'spots', patternColor: '#2a1d12', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/margay-loop.mp4' },
+    pageMedia: { loop: 'media/margay-page-loop.mp4' }
+  },
+  {
+    id: 'ocelot',
+    frame: { top: 0.08, bottom: 0.97 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Ocelot',
+    scientific: 'Leopardus pardalis',
+    region: 'Texas to northern Argentina',
+    status: 'Least Concern',
+    statusClass: 'status-least-concern',
+    tags: ['americas'],
+    description: "A medium-sized spotted cat with chain-like, black-edged blotches and white spots on the backs of its ears.",
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/ocelot-facts',
+    imageUrl: makeCatSVG({ baseColor: '#c09a5c', patternType: 'spots', patternColor: '#1a120c', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/ocelot-loop.mp4' },
+    pageMedia: { loop: 'media/ocelot-page-loop.mp4' }
+  },
+  {
+    id: 'serval',
+    frame: { top: 0.05, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Serval',
+    scientific: 'Leptailurus serval',
+    region: 'Sub-Saharan Africa',
+    status: 'Least Concern',
+    statusClass: 'status-least-concern',
+    tags: ['africa'],
+    description: "A long-legged African cat with huge radar-dish ears, built to hunt by sound in tall grass.",
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/serval-facts',
+    imageUrl: makeCatSVG({ baseColor: '#d1a35a', patternType: 'spots', patternColor: '#15120f', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/serval-loop.mp4' },
+    pageMedia: { loop: 'media/serval-page-loop.mp4' }
+  },
+  {
+    id: 'pallas-cat',
+    frame: { top: 0.08, bottom: 0.96 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: "Pallas's Cat",
+    scientific: 'Otocolobus manul',
+    region: 'Central Asian steppes',
+    status: 'Least Concern',
+    statusClass: 'status-least-concern',
+    tags: ['asia'],
+    description: "A stocky, flat-faced mountain cat with the densest fur of any cat and tiny, low-set ears.",
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/pallas-cat-facts',
+    imageUrl: makeCatSVG({ baseColor: '#9f9a90', patternType: 'solid', patternColor: '#5a554e', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/pallas-cat-loop.mp4' },
+    pageMedia: { loop: 'media/pallas-cat-page-loop.mp4' }
+  },
+  {
+    id: 'wildcat',
+    frame: { top: 0.06, bottom: 0.97 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Wildcat',
+    scientific: 'Felis silvestris',
+    region: 'Europe',
+    status: 'Least Concern',
+    statusClass: 'status-least-concern',
+    tags: ['europe'],
+    description: "A stocky, thick-furred cousin of the house cat with a bushy, blunt, black-ringed tail.",
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/wildcat-facts',
+    imageUrl: makeCatSVG({ baseColor: '#8a7e6c', patternType: 'stripes', patternColor: '#2b2520', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/wildcat-loop.mp4' },
+    pageMedia: { loop: 'media/wildcat-page-loop.mp4' }
   }
 ];
