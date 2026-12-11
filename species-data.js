@@ -516,5 +516,25 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/guigna-loop.mp4' },
     pageMedia: { loop: 'media/guigna-page-loop.mp4' }
+  },
+  {
+    id: 'jaguarundi',
+    frame: { top: 0.09, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Jaguarundi',
+    scientific: 'Herpailurus yagouaroundi',
+    region: 'Mexico to Argentina',
+    status: 'Near Threatened',
+    statusClass: 'status-near-threatened',
+    lifespan: 'Up to 15 years in captivity',
+    weight: '6 – 20 lbs',
+    voice: 'Chirps, whistles, purrs and yaps',
+    tags: ['americas'],
+    description: 'A long, low, otter-like cat with a small flattened head and an unmarked coat in brown, gray or red.',
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/jaguarundi-facts',
+    imageUrl: makeCatSVG({ baseColor: '#3e3128', patternType: 'solid', patternColor: '#3e3128', earTint: '#3e3128' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/jaguarundi-loop.mp4' },
+    pageMedia: { loop: 'media/jaguarundi-page-loop.mp4' }
   }
 ];
