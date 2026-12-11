@@ -662,8 +662,8 @@ window.SPECIES = [
     url: 'https://bigcatrescue.org/conservation-news/pallas-cat-facts',
     imageUrl: makeCatSVG({ baseColor: '#9f9a90', patternType: 'solid', patternColor: '#5a554e', earTint: '#15120f' }),
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
-    media: { loop: 'media/pallas-cat-loop.mp4' },
-    pageMedia: { loop: 'media/pallas-cat-page-loop.mp4' }
+    media: { loop: 'media/pallas-cat-v2-loop.mp4' },
+    pageMedia: { loop: 'media/pallas-cat-v2-page-loop.mp4' }
   },
   {
     id: 'wildcat',
