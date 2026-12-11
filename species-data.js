@@ -749,5 +749,39 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/pampas-cat-loop.mp4' },
     pageMedia: { loop: 'media/pampas-cat-page-loop.mp4' }
+  },
+  {
+    id: 'jungle-cat',
+    frame: { top: 0.04, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: "Jungle Cat",
+    scientific: 'Felis chaus',
+    region: 'Wetlands and grasslands from Egypt across the Middle East to South and Southeast Asia',
+    status: 'Least Concern',
+    statusClass: 'status-least-concern',
+    tags: ['asia', 'africa'],
+    description: "A tall, long-legged, plain sandy cat of reed beds and riverbanks, with a short ringed tail and black-tipped ears.",
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/jungle-cat-facts',
+    imageUrl: makeCatSVG({ baseColor: '#a8987c', patternType: 'none', patternColor: '#6b5b45', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/jungle-cat-loop.mp4' },
+    pageMedia: { loop: 'media/jungle-cat-page-loop.mp4' }
+  },
+  {
+    id: 'leopard-cat',
+    frame: { top: 0.05, bottom: 0.99 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: "Leopard Cat",
+    scientific: 'Prionailurus bengalensis',
+    region: 'South, East and Southeast Asia',
+    status: 'Least Concern',
+    statusClass: 'status-least-concern',
+    tags: ['asia'],
+    description: "Asia's most widespread small wild cat: house-cat sized, golden and boldly black-spotted, with white stripes up the forehead.",
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/leopard-cat-facts',
+    imageUrl: makeCatSVG({ baseColor: '#c79a52', patternType: 'spots', patternColor: '#1a1410', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/leopard-cat-loop.mp4' },
+    pageMedia: { loop: 'media/leopard-cat-page-loop.mp4' }
   }
 ];
