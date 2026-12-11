@@ -681,5 +681,39 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/wildcat-loop.mp4' },
     pageMedia: { loop: 'media/wildcat-page-loop.mp4' }
+  },
+  {
+    id: 'rusty-spotted-cat',
+    frame: { top: 0.12, bottom: 0.94 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: "Rusty-Spotted Cat",
+    scientific: 'Prionailurus rubiginosus',
+    region: 'India, Sri Lanka & Nepal',
+    status: 'Near Threatened',
+    statusClass: 'status-near-threatened',
+    tags: ['asia'],
+    description: "The smallest wild cat in the world, grey-brown with soft rusty spots and big green eyes.",
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/rusty-spotted-cat-facts',
+    imageUrl: makeCatSVG({ baseColor: '#8f7a66', patternType: 'spots', patternColor: '#8a4a2a', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/rusty-spotted-cat-loop.mp4' },
+    pageMedia: { loop: 'media/rusty-spotted-cat-page-loop.mp4' }
+  },
+  {
+    id: 'sand-cat',
+    frame: { top: 0.08, bottom: 0.96 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: "Sand Cat",
+    scientific: 'Felis margarita',
+    region: 'Deserts of North Africa, Arabia & Central Asia',
+    status: 'Least Concern',
+    statusClass: 'status-least-concern',
+    tags: ['africa','asia'],
+    description: "A small, broad-headed desert cat with big low-set ears and fur-covered paws for walking on hot sand.",
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/sand-cat-facts',
+    imageUrl: makeCatSVG({ baseColor: '#d8c09a', patternType: 'stripes', patternColor: '#8a6a40', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/sand-cat-loop.mp4' },
+    pageMedia: { loop: 'media/sand-cat-page-loop.mp4' }
   }
 ];
