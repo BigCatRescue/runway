@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wild Cat Runway — footer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --radius: 14px; --ink: #141414; --muted: #6e6e73; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: transparent; overflow: hidden; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+
+    /* The white card, matching the sign-up form beside it. The whole card links to the species page. */
+    a.card {
+      position: absolute; inset: 0; display: block; overflow: hidden;
+      background: #fff; border-radius: var(--radius);
+      text-decoration: none; color: inherit; cursor: pointer;
+      container-type: size;
+    }
+    .stage { position: absolute; left: 0; right: 0; top: 4%; bottom: 2%; }
+
+    /* One layer per cat. Two layers let the next cat walk in while the last one walks off.
+       The clips are on a white stage, so "multiply" lets two overlapping cats both show. */
+    .layer {
+      position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+      overflow: hidden; mix-blend-mode: multiply;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+              mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+    }
+    .layer canvas { position: absolute; left: 0; width: 100%; }
+
+    .label {
+      position: absolute; left: 3.2cqw; top: 5cqh;
+      opacity: 0; transition: opacity 0.6s ease; pointer-events: none;
+      background: rgba(255,255,255,0.82); border-radius: 8px; padding: 0.6cqh 1cqw 0.8cqh 0;
+    }
+    .label.on { opacity: 1; }
+    .name { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; color: var(--ink);
+            font-size: clamp(13px, 8cqh, 26px); line-height: 1.05; }
+    .sci  { font-style: italic; color: var(--muted); font-size: clamp(9px, 4.6cqh, 14px); margin-top: 0.3em; }
+    .ai   { color: #8e8e93; letter-spacing: 0.04em; font-size: clamp(8px, 3.6cqh, 11px); margin-top: 0.25em; }
+  </style>
+</head>
+<body>
+  <a class="card" id="card" href="https://bigcatrescue.org/species" target="_top" aria-label="Meet all the wild cat species at Big Cat Rescue">
+    <div class="stage" id="stage">
+      <div class="layer" id="layerA"><canvas></canvas></div>
+      <div class="layer" id="layerB"><canvas></canvas></div>
+    </div>
+    <div class="label" id="label">
+      <div class="name" id="name"></div>
+      <div class="sci" id="sci"></div>
+      <div class="ai">AI-generated animation</div>
+    </div>
+  </a>
+
+  <script src="footer-data.js?v=202612111516"></script>
+  <script src="alpha-player.js"></script>
+  <script>
+  (function () {
+    const params = new URLSearchParams(location.search);
+    if (params.get('radius')) document.documentElement.style.setProperty('--radius', params.get('radius') + 'px');
+
+    // Shuffle so each visitor sees a different order, starting with a random cat.
+    const cats = window.FOOTER_CATS.slice();
+    for (let i = cats.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cats[i], cats[j]] = [cats[j], cats[i]]; }
+
+    const stage = document.getElementById('stage');
+    const label = document.getElementById('label');
+    const nameEl = document.getElementById('name'), sciEl = document.getElementById('sci');
+    const layers = ['layerA', 'layerB'].map(id => {
+      const el = document.getElementById(id);
+      return { el, canvas: el.querySelector('canvas'), player: new AlphaPlayer(el.querySelector('canvas')), cat: null, video: null, handed: false };
+    });
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let idx = 0, nextVideo = null, visible = false, running = false, rafId = null, labelOwner = null;
+
+    // Size a layer so the band of the clip the cat uses fills the stage height, standing on the floor.
+    function fit(layer) {
+      const c = layer.cat; if (!c) return;
+      const span = c.bottom - c.top, ar = c.ar / span;
+      const w = stage.clientWidth, h = stage.clientHeight;
+      let fh = h, fw = h * ar;
+      if (fw > w) { fw = w; fh = w / ar; }
+      layer.el.style.width = fw + 'px'; layer.el.style.height = fh + 'px';
+      layer.canvas.style.height = (100 / span) + '%';
+      layer.canvas.style.top = (-c.top / span * 100) + '%';
+    }
+    new ResizeObserver(() => layers.forEach(fit)).observe(stage);
+
+    function load(cat) { const v = AlphaPlayer.makeVideo(cat.src); v.load(); return v; }
+    function release(v) { if (!v) return; try { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); } catch (e) {} }
+
+    function startCat(layer) {
+      const cat = cats[idx % cats.length]; idx++;
+      layer.cat = cat; layer.handed = false;
+      layer.video = nextVideo || load(cat);
+      nextVideo = load(cats[idx % cats.length]);          // fetch the next cat while this one walks
+      fit(layer);
+      layer.video.onended = () => { layer.player.clear(); release(layer.video); layer.video = null; layer.cat = null;
+                                    if (!layers.some(l => l.video)) startCat(layer); };
+      layer.player.play(layer.video).catch(() => {});
+    }
+
+    // Watch each clip's clock: show the label during the pause, start the next cat as this one walks off.
+    function tick() {
+      rafId = null;
+      if (!running) return;
+      let owner = null;
+      for (const l of layers) {
+        const v = l.video, c = l.cat; if (!v || !c) continue;
+        const t = v.currentTime;
+        if (t >= c.labelIn && t < c.labelOut) owner = c;
+        if (!l.handed && t >= c.next && nextVideo && nextVideo.readyState >= 2) {
+          l.handed = true;
+          const other = layers.find(x => x !== l);
+          if (!other.video) startCat(other);
+        }
+      }
+      if (owner && owner !== labelOwner) { nameEl.textContent = owner.name; sciEl.textContent = owner.sci; }
+      label.classList.toggle('on', !!owner);
+      if (owner) labelOwner = owner;
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function run() {
+      if (running || !visible) return;
+      running = true;
+      const active = layers.filter(l => l.video);
+      if (active.length) active.forEach(l => l.video.play().then(() => { (function loop(){ l.player.draw(); if (l.video && !l.video.paused) requestAnimationFrame(loop); })(); }).catch(() => {}));
+      else startCat(layers[0]);
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+    function halt() {
+      running = false;
+      layers.forEach(l => l.video && l.video.pause());
+      if (rafId) cancelAnimationFrame(rafId); rafId = null;
+    }
+
+    // Visitors who ask for less motion see one cat standing still, with its name.
+    function showStill() {
+      const l = layers[0]; const cat = cats[0]; l.cat = cat; fit(l);
+      const v = load(cat); l.video = v; l.player.video = v;
+      v.addEventListener('loadeddata', () => { v.currentTime = (cat.labelIn + cat.labelOut) / 2; }, { once: true });
+      v.addEventListener('seeked', () => { l.player.draw(); nameEl.textContent = cat.name; sciEl.textContent = cat.sci; label.classList.add('on'); }, { once: true });
+    }
+
+    // Nothing loads until the footer is close to view, and everything pauses when it scrolls away.
+    const io = new IntersectionObserver(entries => {
+      visible = entries.some(e => e.isIntersecting);
+      if (reduceMotion) { if (visible && !layers[0].cat) showStill(); return; }
+      if (visible) run(); else halt();
+    }, { rootMargin: '200px 0px', threshold: 0.01 });
+    io.observe(document.getElementById('card'));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); else if (visible) run(); });
+  })();
+  </script>
+</body>
+</html>

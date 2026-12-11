@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Footer runway — size preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', sans-serif; background: #4f4b4a; color: #eee; }
+    .controls { background: #2b2928; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 22px; align-items: center; font-size: 14px; }
+    .controls label { display: flex; align-items: center; gap: 8px; }
+    .controls input[type=range] { width: 180px; }
+    .footer { display: flex; gap: 6%; align-items: center; justify-content: center; padding: 60px 4%; flex-wrap: wrap; }
+    .form { width: 340px; height: var(--fh, 280px); background: #fff; border-radius: 14px; color: #999; padding: 26px; font-family: Roboto, sans-serif; flex: 0 0 auto; }
+    .form h3 { margin: 0 0 10px; text-align: center; color: #bbb; font-size: 22px; }
+    .form p { text-align: center; font-size: 12px; margin: 0 0 18px; }
+    .form .f { height: 22px; background: #eee; border-radius: 11px; margin: 6px 0 14px; }
+    .form .b { width: 70px; height: 28px; background: #333; border-radius: 14px; margin: 12px auto 0; }
+    .slot { flex: 0 0 auto; }
+    .slot iframe { width: 100%; height: 100%; border: 0; display: block; background: transparent; }
+    pre { margin: 0 24px 30px; padding: 16px; background: #1e1d1c; color: #d6f5d6; border-radius: 8px; white-space: pre-wrap; word-break: break-all; font-size: 13px; }
+    .note { margin: 0 24px 8px; font-size: 13px; color: #ccc; }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <label>Width <input id="w" type="range" min="280" max="900" value="520"><span id="wv"></span></label>
+    <label>Height <input id="h" type="range" min="140" max="420" value="280"><span id="hv"></span></label>
+    <label>Corner roundness <input id="r" type="range" min="0" max="30" value="14"><span id="rv"></span></label>
+    <label><input id="match" type="checkbox" checked> Match the sign-up form's height</label>
+  </div>
+
+  <div class="footer">
+    <div class="form" id="form">
+      <h3>Join The Cool Cats</h3>
+      <p>We will send you an update once a month about wild cats.</p>
+      <div class="f"></div><div class="f"></div><div class="b"></div>
+    </div>
+    <div class="slot" id="slot"><iframe id="frame" src="footer.html" title="Wild cats walking"></iframe></div>
+  </div>
+
+  <p class="note">Code for the Squarespace Code block with the size above. The width follows the column, so only the shape (width to height) is fixed:</p>
+  <pre id="code"></pre>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    function update() {
+      const w = +$('w').value, h = +$('h').value, r = +$('r').value;
+      $('wv').textContent = w + 'px'; $('hv').textContent = h + 'px'; $('rv').textContent = r + 'px';
+      $('slot').style.width = w + 'px'; $('slot').style.height = h + 'px';
+      $('form').style.setProperty('--fh', ($('match').checked ? h : 280) + 'px');
+      const src = 'https://bigcatrescue.github.io/runway/footer.html' + (r !== 14 ? '?radius=' + r : '');
+      if (!$('frame').src.endsWith(src.split('/').pop())) $('frame').src = 'footer.html' + (r !== 14 ? '?radius=' + r : '');
+      const ratio = (w / h).toFixed(2);
+      $('code').textContent =
+`<style>.bcr-footer-runway{width:100%;aspect-ratio:${ratio}/1;border:0;display:block;background:transparent}</style>
+<iframe class="bcr-footer-runway" src="${src}" loading="lazy" title="Wild cats walking — click to see all species"></iframe>`;
+    }
+    ['w','h','r','match'].forEach(id => $(id).addEventListener('input', update));
+    update();
+  </script>
+</body>
+</html>
