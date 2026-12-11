@@ -800,5 +800,22 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/iriomote-cat-loop.mp4' },
     pageMedia: { loop: 'media/iriomote-cat-page-loop.mp4' }
+  },
+  {
+    id: 'tilcayo-tiger-cat',
+    frame: { top: 0.10, bottom: 0.97 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: "Tilcayo Tiger Cat",
+    scientific: 'Leopardus tilcayo',
+    region: 'Yungas cloud forests of Bolivia',
+    status: '',          // not yet assessed; badge hidden on the page
+    statusClass: '',
+    tags: ['americas'],
+    description: "A tiny tiger cat from Bolivia's Yungas cloud forests, described in 2026 as the first new living cat species in more than a century.",
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/tilcayo-tiger-cat-facts',
+    imageUrl: makeCatSVG({ baseColor: '#c9a46e', patternType: 'rosettes', patternColor: '#1a1410', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/tilcayo-tiger-cat-loop.mp4' },
+    pageMedia: { loop: 'media/tilcayo-tiger-cat-page-loop.mp4' }
   }
 ];

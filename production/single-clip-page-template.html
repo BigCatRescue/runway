@@ -52,6 +52,7 @@
     .status-vulnerable { background: #fef3c7; color: #b45309; }
     .status-near-threatened { background: #e0f2fe; color: #0369a1; }
     .status-least-concern { background: #dcfce7; color: #15803d; }
+    .status-not-evaluated { background: #f0f0f2; color: #55555a; }
 
     .replay {
       background: var(--ink); color: #fff; border: none; border-radius: 999px;
@@ -99,7 +100,7 @@
     </div>
   </div>
 
-  <script src="species-data.js?v=202612111331"></script>
+  <script src="species-data.js?v=202612111350"></script>
   <script src="alpha-player.js"></script>
   <script>
     // Which cat this page shows. A ?species=... link parameter can override it.
@@ -116,7 +117,8 @@
     document.getElementById('name').textContent = cat.name;
     document.getElementById('sci').textContent = cat.scientific;
     const badge = document.getElementById('badge');
-    badge.textContent = `IUCN: ${cat.status}`;
+    badge.textContent = cat.status ? `IUCN: ${cat.status}` : "";
+    if (!cat.status) badge.style.display = "none";
     badge.className = `badge ${cat.statusClass}`;
 
     // Show only the band of the clip the cat uses, as large as the space allows, sitting on the floor.
