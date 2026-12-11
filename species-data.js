@@ -476,5 +476,25 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/geoffroys-cat-loop.mp4' },
     pageMedia: { loop: 'media/geoffroys-cat-page-loop.mp4' }
+  },
+  {
+    id: 'african-golden-cat',
+    frame: { top: 0.08, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'African Golden Cat',
+    scientific: 'Caracal aurata',
+    region: 'Equatorial Africa',
+    status: 'Vulnerable',
+    statusClass: 'status-vulnerable',
+    lifespan: 'Unknown',
+    weight: '24 – 30 lbs',
+    voice: 'Little recorded',
+    tags: ['threatened', 'africa'],
+    description: 'A robust, secretive forest cat of equatorial Africa, found in red-golden and silver-grey phases.',
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/golden-cat-facts',
+    imageUrl: makeCatSVG({ baseColor: '#a85a2a', patternType: 'solid', earTint: '#3a2a1e' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/african-golden-cat-loop.mp4' },
+    pageMedia: { loop: 'media/african-golden-cat-page-loop.mp4' }
   }
 ];
