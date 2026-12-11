@@ -715,5 +715,22 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/sand-cat-loop.mp4' },
     pageMedia: { loop: 'media/sand-cat-page-loop.mp4' }
+  },
+  {
+    id: 'marbled-cat',
+    frame: { top: 0.18, bottom: 0.86 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: "Marbled Cat",
+    scientific: 'Pardofelis marmorata',
+    region: 'Himalayan foothills to Borneo & Sumatra',
+    status: 'Near Threatened',
+    statusClass: 'status-near-threatened',
+    tags: ['asia'],
+    description: "A canopy cat patterned like a miniature clouded leopard, with an extraordinarily long, thick, fluffy tail.",
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/marbled-cat-facts',
+    imageUrl: makeCatSVG({ baseColor: '#9c7a4c', patternType: 'clouds', patternColor: '#1a120c', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/marbled-cat-loop.mp4' },
+    pageMedia: { loop: 'media/marbled-cat-page-loop.mp4' }
   }
 ];
