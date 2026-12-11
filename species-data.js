@@ -536,5 +536,65 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/jaguarundi-loop.mp4' },
     pageMedia: { loop: 'media/jaguarundi-page-loop.mp4' }
+  },
+  {
+    id: 'canada-lynx',
+    frame: { top: 0.04, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Canada Lynx',
+    scientific: 'Lynx canadensis',
+    region: 'Alaska, Canada & the northern U.S.',
+    status: 'Least Concern',
+    statusClass: 'status-least-concern',
+    lifespan: 'Up to 15 years in the wild',
+    weight: '18 – 24 lbs',
+    voice: 'Growls, hisses, yowls and meows',
+    tags: ['americas'],
+    description: 'A long-legged, frosted grey cat of the northern forests, with black ear tufts and huge furry snowshoe paws.',
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/canada-lynx-facts',
+    imageUrl: makeCatSVG({ baseColor: '#9a9690', patternType: 'spots', patternColor: '#4a4540', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/canada-lynx-loop.mp4' },
+    pageMedia: { loop: 'media/canada-lynx-page-loop.mp4' }
+  },
+  {
+    id: 'iberian-lynx',
+    frame: { top: 0.04, bottom: 0.99 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Iberian Lynx',
+    scientific: 'Lynx pardinus',
+    region: 'Spain & Portugal',
+    status: 'Vulnerable',
+    statusClass: 'status-vulnerable',
+    lifespan: 'Up to 13 years in the wild',
+    weight: '20 – 28 lbs',
+    voice: 'Meows, growls and hisses',
+    tags: ['europe'],
+    description: 'A heavily spotted lynx of Mediterranean scrub, brought back from the brink by reintroduction.',
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/iberian-lynx-facts',
+    imageUrl: makeCatSVG({ baseColor: '#b08a55', patternType: 'spots', patternColor: '#15120f', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/iberian-lynx-loop.mp4' },
+    pageMedia: { loop: 'media/iberian-lynx-page-loop.mp4' }
+  },
+  {
+    id: 'siberian-lynx',
+    frame: { top: 0.05, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Siberian Lynx',
+    scientific: 'Lynx lynx',
+    region: 'Europe & northern Asia',
+    status: 'Least Concern',
+    statusClass: 'status-least-concern',
+    lifespan: '17 – 24 years',
+    weight: '37 – 55 lbs',
+    voice: 'Growls, hisses, meows and mating calls',
+    tags: ['europe','asia'],
+    description: 'The largest lynx, with a thick silver-grey coat, a full facial ruff and big snowshoe paws.',
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/siberian-lynx-facts',
+    imageUrl: makeCatSVG({ baseColor: '#b0a798', patternType: 'spots', patternColor: '#4a4540', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/siberian-lynx-loop.mp4' },
+    pageMedia: { loop: 'media/siberian-lynx-page-loop.mp4' }
   }
 ];

@@ -143,3 +143,5 @@ African golden cat (December 10): red-gold phase. Carole wanted MORE dramatic fa
 Guigna (December 10): Carole's note up front (fat fluffy face, tiny rounded ears, big eyes) plus her photos gave a correct still first try; profile, then [profile, face, profile]. IUCN Least Concern (downlisted from Vulnerable, October 2025). Facts page /conservation-news/kodkod-guigna-facts.
 
 JAGUARUNDI NOTE (jaguarundi, Dec 2026): first still came out puma-like with tall pointed ears. A face edit fixed the ears, but edits did not change body proportions, and a fresh image asked for a lower body came out no better. Carole approved the edited still (job 556181db). Profile still 66003ab5. Last 0.4 s faded to white (tail tip in final frame). frame 0.09-0.98.
+
+LYNXES (Dec 2026): Canada, Iberian and Siberian made unattended from text prompts only (no reference photos given). Higgsfield allows only 2 video jobs at once. Every clip now gets a 0.3 s fade in and 0.4 s fade out to white (see /home/claude/proc.sh). Frames: canada 0.04-0.98, iberian 0.04-0.99, siberian 0.05-0.98.
