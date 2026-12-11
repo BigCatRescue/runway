@@ -496,5 +496,25 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/african-golden-cat-loop.mp4' },
     pageMedia: { loop: 'media/african-golden-cat-page-loop.mp4' }
+  },
+  {
+    id: 'guigna',
+    frame: { top: 0.08, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: 'Guigna (Kodkod)',
+    scientific: 'Leopardus guigna',
+    region: 'Chile & Argentina',
+    status: 'Least Concern',
+    statusClass: 'status-least-concern',
+    lifespan: 'Unknown',
+    weight: '4 – 5.5 lbs',
+    voice: 'Little recorded',
+    tags: ['americas'],
+    description: 'The smallest cat of the Americas, a fluffy, heavily spotted forest cat of Chile and Argentina.',
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/kodkod-guigna-facts',
+    imageUrl: makeCatSVG({ baseColor: '#8a7356', patternType: 'spots', patternColor: '#15120f', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/guigna-loop.mp4' },
+    pageMedia: { loop: 'media/guigna-page-loop.mp4' }
   }
 ];
