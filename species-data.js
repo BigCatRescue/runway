@@ -456,5 +456,25 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/flat-headed-cat-loop.mp4' },
     pageMedia: { loop: 'media/flat-headed-cat-page-loop.mp4' }
+  },
+  {
+    id: 'geoffroys-cat',
+    frame: { top: 0.08, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: "Geoffroy's Cat",
+    scientific: 'Leopardus geoffroyi',
+    region: 'South-central South America',
+    status: 'Least Concern',
+    statusClass: 'status-least-concern',
+    lifespan: 'Up to 14 – 15 yrs wild',
+    weight: '4.4 – 13.2 lbs',
+    voice: 'Little recorded',
+    tags: ['americas'],
+    description: 'A small, compact cat of South American grasslands, evenly covered in small solid black spots.',
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/geoffroy-cat-facts',
+    imageUrl: makeCatSVG({ baseColor: '#b8ab92', patternType: 'spots', patternColor: '#1a1714', earTint: '#1a1714' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/geoffroys-cat-loop.mp4' },
+    pageMedia: { loop: 'media/geoffroys-cat-page-loop.mp4' }
   }
 ];
