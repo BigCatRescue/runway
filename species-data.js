@@ -783,5 +783,22 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/leopard-cat-loop.mp4' },
     pageMedia: { loop: 'media/leopard-cat-page-loop.mp4' }
+  },
+  {
+    id: 'iriomote-cat',
+    frame: { top: 0.13, bottom: 0.96 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: "Iriomote Cat",
+    scientific: 'Prionailurus bengalensis iriomotensis',
+    region: 'Iriomote Island, Okinawa, Japan',
+    status: 'Critically Endangered',
+    statusClass: 'status-endangered',
+    tags: ['asia'],
+    description: "A dark, stocky island form of the leopard cat found only on Iriomote, a single small island in southern Japan.",
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/iriomote-cat-facts',
+    imageUrl: makeCatSVG({ baseColor: '#5e574c', patternType: 'spots', patternColor: '#1a1410', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/iriomote-cat-loop.mp4' },
+    pageMedia: { loop: 'media/iriomote-cat-page-loop.mp4' }
   }
 ];
