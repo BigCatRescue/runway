@@ -732,5 +732,22 @@ window.SPECIES = [
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
     media: { loop: 'media/marbled-cat-loop.mp4' },
     pageMedia: { loop: 'media/marbled-cat-page-loop.mp4' }
+  },
+  {
+    id: 'pampas-cat',
+    frame: { top: 0.06, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    name: "Pampas Cat",
+    scientific: 'Leopardus colocola',
+    region: 'Andes and grasslands of South America',
+    status: 'Near Threatened',
+    statusClass: 'status-near-threatened',
+    tags: ['americas'],
+    description: "A sturdy, long-furred South American cat whose looks vary so much across its range that it may be several species.",
+    bullets: [],
+    url: 'https://bigcatrescue.org/conservation-news/pampas-cat-facts',
+    imageUrl: makeCatSVG({ baseColor: '#a59a8e', patternType: 'stripes', patternColor: '#a0522d', earTint: '#15120f' }),
+    // single continuous clip: walks in from the left, faces the visitor, walks off to the right
+    media: { loop: 'media/pampas-cat-loop.mp4' },
+    pageMedia: { loop: 'media/pampas-cat-page-loop.mp4' }
   }
 ];
