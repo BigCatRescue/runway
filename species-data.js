@@ -579,7 +579,7 @@ window.SPECIES = [
   },
   {
     id: 'siberian-lynx',
-    frame: { top: 0.05, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
+    frame: { top: 0.04, bottom: 0.99 },   // part of the clip the cat actually uses; the empty band is trimmed
     name: 'Siberian Lynx',
     scientific: 'Lynx lynx',
     region: 'Europe & northern Asia',
@@ -594,7 +594,7 @@ window.SPECIES = [
     url: 'https://bigcatrescue.org/conservation-news/siberian-lynx-facts',
     imageUrl: makeCatSVG({ baseColor: '#b0a798', patternType: 'spots', patternColor: '#4a4540', earTint: '#15120f' }),
     // single continuous clip: walks in from the left, faces the visitor, walks off to the right
-    media: { loop: 'media/siberian-lynx-loop.mp4' },
-    pageMedia: { loop: 'media/siberian-lynx-page-loop.mp4' }
+    media: { loop: 'media/siberian-lynx-v2-loop.mp4' },
+    pageMedia: { loop: 'media/siberian-lynx-v2-page-loop.mp4' }
   }
 ];
