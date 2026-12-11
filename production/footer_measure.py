@@ -9,7 +9,7 @@ for cid in ids:
     blk=blk[:blk.index('\n  }')]
     name=re.search(r'name: ["\']((?:[^"\\]|\\.)*?)["\'],\n', blk).group(1)
     sci=re.search(r"scientific: '([^']+)'", blk).group(1)
-    clip=f'media/{cid}-footer-loop.mp4' if cid in GREAT else re.search(r"pageMedia: \{ loop: '([^']+)'", blk).group(1)
+    clip=f'media/{cid}-v2-page-loop.mp4' if cid in GREAT else re.search(r"pageMedia: \{ loop: '([^']+)'", blk).group(1)
     f=R+'/'+clip
     W,H2=map(int,subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip().split(','))
     H=H2//2; w,h=320,round(320*H/W)
@@ -43,7 +43,6 @@ for cid in ids:
     a,b=best
     # handoff: after the pause, the moment the cat's tail (left edge) clears 40% of the width
     k=next((i for i in range(b,n) if not np.isnan(L[i]) and L[i]>0.40), n-1)
-    if cid in GREAT: a,b,k=round(8.6*fps),round(11.6*fps),round(14.0*fps)   # walk-in-place clips: the face-on pose spans the join
     out.append(dict(id=cid,name=name.replace('\\"','"'),sci=sci,src=clip,ar=round(W/H,4),top=round(top,3),bottom=round(bot,3),
         dur=round(n/fps,2),labelIn=round(a/fps,2),labelOut=round(b/fps,2),next=round(k/fps,2)))
     print(cid, out[-1]['labelIn'], out[-1]['labelOut'], out[-1]['next'], out[-1]['dur'], out[-1]['top'], out[-1]['bottom'], file=sys.stderr)
