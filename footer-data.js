@@ -236,7 +236,7 @@ window.FOOTER_CATS = [
  },
  {
   "id": "guigna",
-  "name": "Guigna (Kodkod)",
+  "name": "Guigna",
   "sci": "Leopardus guigna",
   "src": "media/guigna-page-loop.mp4",
   "ar": 1.7778,

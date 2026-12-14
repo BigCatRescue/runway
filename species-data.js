@@ -500,7 +500,7 @@ window.SPECIES = [
   {
     id: 'guigna',
     frame: { top: 0.08, bottom: 0.98 },   // part of the clip the cat actually uses; the empty band is trimmed
-    name: 'Guigna (Kodkod)',
+    name: 'Guigna',
     scientific: 'Leopardus guigna',
     region: 'Chile & Argentina',
     status: 'Least Concern',
