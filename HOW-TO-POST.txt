@@ -1,44 +1,100 @@
 WILD CAT RUNWAY: HOW TO PUT IT ON BIGCATRESCUE.ORG
+Updated December 14, 2026: 36 cats, plus the footer banner.
 
-Squarespace can't host a folder of web files like this one, so the folder lives on a free host and Squarespace shows it inside a Code Block. Big Cat Rescue already hosts the conservation map this way on GitHub Pages (bigcatrescue.github.io/map), so the runway can go right next to it.
+Squarespace can't host a folder of web files like this one. So the runway lives on GitHub Pages, at bigcatrescue.github.io/runway, right next to the conservation map (bigcatrescue.github.io/map). Squarespace shows it inside a Code Block.
 
-
-STEP 1. PUT THE FOLDER ON GITHUB PAGES
-
-Unzip Wild-Cat-Runway.zip. Upload everything inside the wild-cat-runway folder to the same GitHub account that hosts the map, in a folder named runway. Keep the media folder and all the files together exactly as they are.
-
-Once GitHub publishes it, these addresses will work:
-
-  The great cats runway:     https://bigcatrescue.github.io/runway/
-  Tiger on its own:          https://bigcatrescue.github.io/runway/tiger.html
-  Lion on its own:           https://bigcatrescue.github.io/runway/lion.html
-  Jaguar on its own:         https://bigcatrescue.github.io/runway/jaguar.html
-  Leopard on its own:        https://bigcatrescue.github.io/runway/leopard.html
-  Snow leopard on its own:   https://bigcatrescue.github.io/runway/snow-leopard.html
+GitHub is the one live copy. Change the files there and every page on bigcatrescue.org that shows the runway updates by itself. You don't touch Squarespace again.
 
 
-STEP 2. ADD IT TO A SQUARESPACE PAGE
+THE THREE PIECES
 
-Edit the page, click the + to add a block, choose Code, make sure it is set to HTML, delete the sample text, and paste one of the snippets below. Then save and publish. Widen the Code Block to the full width of the page so the cats have room.
+1. The main runway: the five great cats (tiger, lion, jaguar, leopard, snow leopard) walk up one after another with a fact card.
+   https://bigcatrescue.github.io/runway/
 
-For the full runway (best on a wide page section). The first line makes the frame taller on phones, where the fact card sits below the cats:
+2. The footer banner: all 36 cats walk through a white card in random order, each with its name. Click anywhere on the card and it goes to bigcatrescue.org/species.
+   https://bigcatrescue.github.io/runway/footer.html
+
+3. The species pages: one page per cat, just that cat walking, made for that cat's facts page.
+   https://bigcatrescue.github.io/runway/tiger.html (and the other 35 in the list below)
+
+
+HOW TO ADD ONE TO A SQUARESPACE PAGE
+
+Edit the page, click the + to add a block, choose Code, make sure it's set to HTML, delete the sample text and paste one of the codes below. Then save and publish. Widen the Code Block to the full width of the page so the cats have room.
+
+The main runway (the first line makes the frame taller on phones, where the fact card sits below the cats):
 
 <style>.wild-cat-runway{width:100%;height:820px;border:0}@media (max-width:700px){.wild-cat-runway{height:960px}}</style>
 <iframe class="wild-cat-runway" src="https://bigcatrescue.github.io/runway/" loading="lazy" title="Wild Cat Runway: the great cats"></iframe>
 
-For one cat on its species page (change tiger.html to lion.html, jaguar.html, leopard.html or snow-leopard.html):
+The footer banner (this is the code already in the bigcatrescue.org footer):
+
+<style>.bcr-footer-runway{width:100%;aspect-ratio:2.4/1;border:0;display:block;background:transparent}</style>
+<iframe class="bcr-footer-runway" src="https://bigcatrescue.github.io/runway/footer.html" loading="lazy" title="Wild cats walking — click to see all species"></iframe>
+
+To try a different shape or corner roundness for the footer, open https://bigcatrescue.github.io/runway/footer-preview.html, move the sliders, and copy the code it writes.
+
+One cat on its species page. Swap in that cat's file name from the list below, and its name in the title:
 
 <style>.bcr-cat{width:100%;aspect-ratio:2/1;border:0;display:block}@media (max-width:700px){.bcr-cat{aspect-ratio:auto;height:calc(48vw + 120px)}}</style>
 <iframe class="bcr-cat" src="https://bigcatrescue.github.io/runway/tiger.html" loading="lazy" title="Tiger walking"></iframe>
 
 
+ALL 36 CATS: FILE NAME AND THE FACTS PAGE IT GOES ON
+
+Tiger                  tiger.html                 bigcatrescue.org/conservation-news/tiger-facts
+Lion                   lion.html                  bigcatrescue.org/conservation-news/lion-facts
+Leopard                leopard.html               bigcatrescue.org/conservation-news/leopard-facts
+Snow Leopard           snow-leopard.html          bigcatrescue.org/conservation-news/snow-leopard-facts
+Clouded Leopard        clouded-leopard.html       bigcatrescue.org/conservation-news/clouded-leopard-facts
+Mountain Lion          mountain-lion.html         bigcatrescue.org/conservation-news/cougar-facts
+Jaguar                 jaguar.html                bigcatrescue.org/conservation-news/jaguar-facts
+Cheetah                cheetah.html               bigcatrescue.org/conservation-news/cheetah-facts
+Andean Cat             andean-cat.html            bigcatrescue.org/andean-mountain-cat-facts
+Bay Cat                bay-cat.html               bigcatrescue.org/conservation-news/bay-cat-facts
+Black-footed Cat       black-footed-cat.html      bigcatrescue.org/black-footed-cat-facts
+Bobcat                 bobcat.html                bigcatrescue.org/bobcat-facts
+Caracal                caracal.html               bigcatrescue.org/caracal-facts
+Chinese Mountain Cat   chinese-mountain-cat.html  bigcatrescue.org/chinese-mountain-cat-facts
+Fishing Cat            fishing-cat.html           bigcatrescue.org/fishing-cat-facts
+Flat-headed Cat        flat-headed-cat.html       bigcatrescue.org/flat-headed-cat-facts
+Geoffroy's Cat         geoffroys-cat.html         bigcatrescue.org/conservation-news/geoffroy-cat-facts
+African Golden Cat     african-golden-cat.html    bigcatrescue.org/conservation-news/golden-cat-facts
+Guigna                 guigna.html                bigcatrescue.org/conservation-news/kodkod-guigna-facts
+Jaguarundi             jaguarundi.html            bigcatrescue.org/conservation-news/jaguarundi-facts
+Canada Lynx            canada-lynx.html           bigcatrescue.org/conservation-news/canada-lynx-facts
+Iberian Lynx           iberian-lynx.html          bigcatrescue.org/conservation-news/iberian-lynx-facts
+Siberian Lynx          siberian-lynx.html         bigcatrescue.org/conservation-news/siberian-lynx-facts
+Margay                 margay.html                bigcatrescue.org/conservation-news/margay-facts
+Ocelot                 ocelot.html                bigcatrescue.org/conservation-news/ocelot-facts
+Serval                 serval.html                bigcatrescue.org/conservation-news/serval-facts
+Pallas's Cat           pallas-cat.html            bigcatrescue.org/conservation-news/pallas-cat-facts
+Wildcat                wildcat.html               bigcatrescue.org/conservation-news/wildcat-facts
+Rusty-Spotted Cat      rusty-spotted-cat.html     bigcatrescue.org/conservation-news/rusty-spotted-cat-facts
+Sand Cat               sand-cat.html              bigcatrescue.org/conservation-news/sand-cat-facts
+Marbled Cat            marbled-cat.html           bigcatrescue.org/conservation-news/marbled-cat-facts
+Pampas Cat             pampas-cat.html            bigcatrescue.org/conservation-news/pampas-cat-facts
+Jungle Cat             jungle-cat.html            bigcatrescue.org/conservation-news/jungle-cat-facts
+Leopard Cat            leopard-cat.html           bigcatrescue.org/conservation-news/leopard-cat-facts
+Iriomote Cat           iriomote-cat.html          bigcatrescue.org/conservation-news/iriomote-cat-facts
+Tilcayo Tiger Cat      tilcayo-tiger-cat.html     bigcatrescue.org/conservation-news/tilcayo-tiger-cat-facts
+
+The species pages don't link anywhere, so renaming a facts page in Squarespace never breaks them. The main runway's fact card does link to the five great cats' facts pages. If you rename any facts page, add a URL Mapping first (Settings, Developer Tools, URL Mappings) from the old address to the new one, so no link anywhere on the site breaks.
+
+
 HOW IT BEHAVES
 
-The runway plays by itself. Each cat walks up from the line, growing to its true size, turns to face the visitor, then turns and walks off to the left in one continuous motion while the next cat steps up. The fact card for the cat in front pops open each time. The pause button stops the show; Next and Previous step through by hand.
+The main runway plays by itself. Each great cat walks up from the line, growing to its true size, turns to face the visitor, then walks off while the next cat steps up. The fact card for the cat in front pops open each time. The pause button stops the show; Next and Previous step through by hand.
 
-Each species page shows just that cat. While it is on screen it walks in, turns to face the visitor, walks off, and returns a moment later, over and over. It pauses by itself when scrolled out of view, and visitors can stop it with the Pause button.
+The footer banner plays one cat after another in random order on each visit. The next cat walks in as the last one walks off. The cat's name, Latin name and "AI-generated animation" fade in while it stands and looks at the visitor. It only loads when someone scrolls near it, and it pauses when it's off screen.
+
+Each species page shows just that cat. While it's on screen the cat walks in, stops and looks at the visitor, walks off, and comes back a moment later, over and over. It pauses by itself when scrolled out of view, and visitors can stop it with the Pause button.
 
 
-CHANGING FACTS LATER
+CHANGING FACTS OR NAMES LATER
 
-All the cat facts (status, weight, lifespan, description and bullet points) are in one file, species-data.js. Edit that one file and both the runway and the species pages update.
+All the cat facts (name, status, weight, lifespan, description, bullet points and the facts-page link) are in one file, species-data.js. Edit it and the main runway and the species pages update.
+
+The footer banner reads its names from footer-data.js, which production/footer_measure.py builds from species-data.js. Rerun it after adding or replacing a cat. For a quick name fix, change the name in both files.
+
+How a new cat gets made is in production/PLAYBOOK.txt.
