@@ -1,16 +1,17 @@
 WILD CAT RUNWAY: PRODUCTION PLAYBOOK
 
-Everything needed to add another cat (for example the cougar or the clouded leopard) the same way the five great cats were made in December 2026.
+Everything needed to add another cat the same way the 36 cats on the runway were made in December 2026. The five great cats on the main runway used the two-clip recipe below. Every cat since uses the single-clip method further down.
 
 
 WHERE EVERYTHING LIVES
 
 Live site: https://bigcatrescue.github.io/runway/  (GitHub repository BigCatRescue/runway, published with GitHub Pages from the main branch)
-Species pages: tiger.html, lion.html, jaguar.html, leopard.html, snow-leopard.html, embedded with an iframe in a Squarespace Code Block on each bigcatrescue.org/conservation-news/<cat>-facts page
-Cat facts and settings: species-data.js (all seven species are already in it; cougar and clouded leopard just have no photoreal media yet)
+Species pages: one per cat, 36 so far (tiger.html, guigna.html and so on), each embedded with an iframe in a Squarespace Code Block on that cat's facts page on bigcatrescue.org. HOW-TO-POST.txt lists every file and its facts page.
+Cat facts and settings: species-data.js (all 36 species). Footer names: footer-data.js, built from it by production/footer_measure.py.
 Clips and stills: media folder
 Production tools: this production folder
 Source clips: the original Higgsfield generations stay in the Big Cat Rescue Higgsfield library
+Raw material on Carole's Drive: Claude/Projects/Wild Cat Runway (Clips for Cat Runway, CatThumbnails)
 
 
 THE RECIPE FOR ONE CAT
